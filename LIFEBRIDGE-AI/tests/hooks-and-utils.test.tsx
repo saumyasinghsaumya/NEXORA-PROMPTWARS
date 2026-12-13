@@ -148,6 +148,30 @@ describe('urlSafety, mediaUtils, hooks, and PDF edge cases', () => {
     unmount();
   });
 
+  it('surfaces attachment processing failures and revokes partial preview URLs', async () => {
+    const revokeUrlSpy = vi.spyOn(URL, 'revokeObjectURL').mockImplementation(() => undefined);
+    const createUrlSpy = vi
+      .spyOn(URL, 'createObjectURL')
+      .mockReturnValueOnce('blob:partial-preview')
+      .mockImplementationOnce(() => {
+        throw new Error('Preview URL creation failed');
+      });
+    const onError = vi.fn();
+    const { result } = renderHook(() => useAttachmentStaging(onError));
+
+    await act(async () => {
+      await result.current.addFiles([
+        new File(['image'], 'first.png', { type: 'image/png' }),
+        new File(['image'], 'second.png', { type: 'image/png' }),
+      ]);
+    });
+
+    expect(onError).toHaveBeenCalledWith('workspace.errors.generic');
+    expect(result.current.attachments).toHaveLength(0);
+    expect(revokeUrlSpy).toHaveBeenCalledWith('blob:partial-preview');
+    expect(createUrlSpy).toHaveBeenCalledTimes(2);
+  });
+
   it('handles unsupported MediaRecorder, mic denial, and successful recording in useAudioRecorder', async () => {
     const onRecorded = vi.fn();
     const onError = vi.fn();
@@ -215,26 +239,31 @@ describe('urlSafety, mediaUtils, hooks, and PDF edge cases', () => {
   });
 
   it('exports localized PDFs with null location and non-Latin canvas fallback', () => {
-    const mockCtx = {
-      font: '',
-      fillStyle: '',
-      strokeStyle: '',
-      lineWidth: 1,
-      textBaseline: '',
-      textAlign: 'left',
-      direction: 'ltr',
-      measureText: (txt: string) => ({ width: txt.length * 6 }),
-      fillRect: vi.fn(),
-      strokeRect: vi.fn(),
-      beginPath: vi.fn(),
-      moveTo: vi.fn(),
-      lineTo: vi.fn(),
-      stroke: vi.fn(),
-      fillText: vi.fn(),
-    };
-    vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(
-      mockCtx as unknown as CanvasRenderingContext2D,
-    );
+    const canvasContexts: Array<{
+      font: string;
+      fillText: ReturnType<typeof vi.fn>;
+    }> = [];
+    vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockImplementation(() => {
+      const context = {
+        font: '',
+        fillStyle: '',
+        strokeStyle: '',
+        lineWidth: 1,
+        textBaseline: '',
+        textAlign: 'left',
+        direction: 'ltr',
+        measureText: (txt: string) => ({ width: txt.length * 6 }),
+        fillRect: vi.fn(),
+        strokeRect: vi.fn(),
+        beginPath: vi.fn(),
+        moveTo: vi.fn(),
+        lineTo: vi.fn(),
+        stroke: vi.fn(),
+        fillText: vi.fn(),
+      };
+      canvasContexts.push(context);
+      return context as unknown as CanvasRenderingContext2D;
+    });
     vi.spyOn(HTMLCanvasElement.prototype, 'toDataURL').mockReturnValue('data:image/png;base64,AAAA');
 
     const report: IncidentReport = {
@@ -255,7 +284,10 @@ describe('urlSafety, mediaUtils, hooks, and PDF edge cases', () => {
         urgency: 'CRITICAL',
         urgencyRationale: 'तत्काल एम्बुलेंस आवश्यक।',
         confidence: 88,
-        confirmedFacts: ['दो वाहन टकराए'],
+        confirmedFacts: Array.from(
+          { length: 25 },
+          (_, index) => `${index}: ${'लंबी जानकारी '.repeat(45)}`,
+        ),
         observations: [],
         aiInterpretations: [],
         potentialRisks: ['यातायात अवरुद्ध'],
@@ -279,5 +311,8 @@ describe('urlSafety, mediaUtils, hooks, and PDF edge cases', () => {
     downloadReportAsPdf(report, { locale: 'hi', dir: 'ltr' });
     expect(addImageMock).toHaveBeenCalled();
     expect(saveMock).toHaveBeenCalledWith('SAH-20261213-NL99.pdf');
+    const textContexts = canvasContexts.filter((context) => context.fillText.mock.calls.length > 0);
+    expect(textContexts.length).toBeGreaterThan(1);
+    expect(textContexts.every((context) => context.font.includes('Plus Jakarta Sans'))).toBe(true);
   });
 });

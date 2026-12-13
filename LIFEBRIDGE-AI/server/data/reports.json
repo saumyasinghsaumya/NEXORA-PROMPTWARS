@@ -1,1 +1,369 @@
-[]
+[
+  {
+    "id": "LB-20261213-151A0B",
+    "createdAt": "2026-12-13T09:04:36.831Z",
+    "outputLanguage": "en",
+    "detectedLanguage": "English",
+    "category": "flood_natural_disaster",
+    "summary": "Children are trapped near a school as water levels rise and roads are obstructed, posing a significant risk to their safety.",
+    "reportedLocation": "India",
+    "evidenceSummary": [
+      {
+        "kind": "text",
+        "label": "Written incident description (82 chars)"
+      },
+      {
+        "kind": "image",
+        "label": "flooded_school_street.jpg",
+        "mimeType": "image/jpeg",
+        "sizeBytes": 1221402
+      }
+    ],
+    "analysis": {
+      "detectedLanguage": "English",
+      "outputLanguage": "en",
+      "mainProblem": "Children are stuck near the school due to rising water levels and blocked roads.",
+      "category": "flood_natural_disaster",
+      "summary": "Children are trapped near a school as water levels rise and roads are obstructed, posing a significant risk to their safety.",
+      "urgency": "CRITICAL",
+      "urgencyRationale": "Immediate threat to the safety of children due to flooding and blocked access.",
+      "confidence": 85,
+      "confirmedFacts": [
+        "Children are stuck near the school.",
+        "Roads are blocked.",
+        "Water levels are rising."
+      ],
+      "observations": [
+        "Flooded streets near the school.",
+        "Heavy rain causing water accumulation."
+      ],
+      "aiInterpretations": [
+        "The situation is critical due to potential drowning risks for the children.",
+        "Emergency services may need to be alerted for rescue operations."
+      ],
+      "potentialRisks": [
+        "Drowning of children trapped in flooded areas.",
+        "Inability for emergency services to reach the location due to blocked roads."
+      ],
+      "unknownInformation": [
+        "Exact number of children stuck.",
+        "Specific location details of the school.",
+        "Current weather conditions."
+      ],
+      "affectedPeople": [
+        "Children near the school."
+      ],
+      "location": {
+        "text": "St. Mary's Primary School, India",
+        "source": "USER_SUPPLIED"
+      },
+      "immediateActions": [
+        {
+          "title": "Contact local emergency services",
+          "explanation": "To initiate a rescue operation for the children trapped near the school.",
+          "priority": "CRITICAL",
+          "responsibleParty": "Local authorities",
+          "requiredResources": [
+            "Emergency response teams",
+            "Rescue boats"
+          ],
+          "safetyPrecautions": [
+            "Ensure safety of rescuers during operations"
+          ],
+          "reason": "Immediate assistance is required to prevent harm to the children."
+        }
+      ],
+      "nextSteps": [
+        {
+          "title": "Assess the situation on the ground",
+          "explanation": "Determine the number of children affected and the severity of the flooding.",
+          "priority": "HIGH",
+          "responsibleParty": "Local authorities",
+          "requiredResources": [
+            "Rescue teams",
+            "Communication equipment"
+          ],
+          "safetyPrecautions": [
+            "Ensure safety of personnel during assessment"
+          ],
+          "reason": "Understanding the situation is crucial for effective response."
+        }
+      ],
+      "coordinationRequirements": [
+        {
+          "title": "Coordinate with local NGOs",
+          "explanation": "To provide additional support and resources for the rescue operation.",
+          "priority": "HIGH",
+          "responsibleParty": "Local authorities",
+          "requiredResources": [
+            "NGO volunteers",
+            "Supplies for affected children"
+          ],
+          "safetyPrecautions": [
+            "Ensure safety protocols are followed during coordination"
+          ],
+          "reason": "Collaboration can enhance the effectiveness of the rescue efforts."
+        }
+      ],
+      "followUpActions": [
+        {
+          "title": "Monitor weather conditions",
+          "explanation": "Keep track of weather updates to anticipate further flooding or changes in the situation.",
+          "priority": "MODERATE",
+          "responsibleParty": "Local authorities",
+          "requiredResources": [
+            "Weather monitoring tools",
+            "Communication systems"
+          ],
+          "safetyPrecautions": [
+            "Stay updated on weather alerts"
+          ],
+          "reason": "Proactive monitoring can help in planning further actions."
+        }
+      ],
+      "requiredResources": [
+        "Emergency response teams",
+        "Rescue boats",
+        "Communication equipment"
+      ],
+      "safetyWarnings": [
+        "Avoid approaching flooded areas without proper safety gear."
+      ],
+      "requiresHumanVerification": true
+    },
+    "recommendedResources": [
+      {
+        "id": "in-112-erms",
+        "organizationName": "Emergency Response Support System (ERSS — 112 India)",
+        "serviceCategory": "government_emergency",
+        "location": "All India (National Emergency Dispatch)",
+        "countryCode": "IN",
+        "contactInfo": {
+          "emergencyNumber": "112"
+        },
+        "officialWebsite": "https://112.gov.in",
+        "sourceName": "Ministry of Home Affairs, Government of India",
+        "verificationStatus": "VERIFIED_OFFICIAL",
+        "verificationNote": "Official statutory pan-India single emergency helpline for police, fire, and medical rescue.",
+        "lastCheckedAt": "2026-12-01T00:00:00.000Z"
+      },
+      {
+        "id": "in-ndma",
+        "organizationName": "National Disaster Management Authority (NDMA)",
+        "serviceCategory": "disaster_response",
+        "location": "India (National & State Disaster Control)",
+        "countryCode": "IN",
+        "contactInfo": {
+          "emergencyNumber": "1078",
+          "phone": "+91-11-26701728"
+        },
+        "officialWebsite": "https://ndma.gov.in",
+        "sourceName": "NDMA Government of India Portal",
+        "verificationStatus": "VERIFIED_OFFICIAL",
+        "verificationNote": "Official national disaster coordination helpline and flood/cyclone response authority.",
+        "lastCheckedAt": "2026-12-01T00:00:00.000Z"
+      },
+      {
+        "id": "in-ambulance-108",
+        "organizationName": "National Ambulance & Medical Emergency Service (108 / 102)",
+        "serviceCategory": "ambulance",
+        "location": "India (State Emergency Medical Networks)",
+        "countryCode": "IN",
+        "contactInfo": {
+          "emergencyNumber": "108"
+        },
+        "officialWebsite": "https://nhm.gov.in",
+        "sourceName": "National Health Mission, Ministry of Health & Family Welfare",
+        "verificationStatus": "VERIFIED_OFFICIAL",
+        "verificationNote": "Official toll-free emergency medical and trauma transport number across participating Indian states.",
+        "lastCheckedAt": "2026-12-01T00:00:00.000Z"
+      },
+      {
+        "id": "in-fire-101",
+        "organizationName": "India Fire & Rescue Service (101)",
+        "serviceCategory": "fire_rescue",
+        "location": "India (Municipal Fire & Rescue)",
+        "countryCode": "IN",
+        "contactInfo": {
+          "emergencyNumber": "101"
+        },
+        "officialWebsite": "https://112.gov.in",
+        "sourceName": "Ministry of Home Affairs, Government of India",
+        "verificationStatus": "VERIFIED_OFFICIAL",
+        "verificationNote": "Official national fire brigade and urban search-and-rescue emergency number.",
+        "lastCheckedAt": "2026-12-01T00:00:00.000Z"
+      },
+      {
+        "id": "in-childline-1098",
+        "organizationName": "CHILDLINE India (1098)",
+        "serviceCategory": "local_support",
+        "location": "India (24x7 Child Protection Helpline)",
+        "countryCode": "IN",
+        "contactInfo": {
+          "emergencyNumber": "1098"
+        },
+        "officialWebsite": "https://www.childlineindia.org",
+        "sourceName": "Ministry of Women & Child Development / CHILDLINE India Foundation",
+        "verificationStatus": "VERIFIED_OFFICIAL",
+        "verificationNote": "Official 24-hour toll-free emergency phone outreach service for children in distress.",
+        "lastCheckedAt": "2026-12-01T00:00:00.000Z"
+      },
+      {
+        "id": "global-ifrc",
+        "organizationName": "International Federation of Red Cross and Red Crescent Societies (IFRC)",
+        "serviceCategory": "verified_ngo",
+        "location": "Global Directory (191 National Societies)",
+        "countryCode": "GLOBAL",
+        "contactInfo": null,
+        "officialWebsite": "https://www.ifrc.org/national-societies-directory",
+        "sourceName": "IFRC Official Directory",
+        "verificationStatus": "VERIFIED_OFFICIAL",
+        "verificationNote": "Official global humanitarian directory linking to verified national Red Cross / Red Crescent societies.",
+        "lastCheckedAt": "2026-12-01T00:00:00.000Z"
+      },
+      {
+        "id": "global-reliefweb",
+        "organizationName": "UN OCHA ReliefWeb Humanitarian Operations",
+        "serviceCategory": "disaster_response",
+        "location": "Global Disaster Response Portal",
+        "countryCode": "GLOBAL",
+        "contactInfo": null,
+        "officialWebsite": "https://reliefweb.int",
+        "sourceName": "United Nations Office for the Coordination of Humanitarian Affairs (OCHA)",
+        "verificationStatus": "VERIFIED_OFFICIAL",
+        "verificationNote": "Official UN humanitarian situation reports and verified response coordination directory.",
+        "lastCheckedAt": "2026-12-01T00:00:00.000Z"
+      },
+      {
+        "id": "osm-248545736",
+        "organizationName": "sathya udaiyar",
+        "serviceCategory": "hospital",
+        "location": "sathya udaiyar, Kokilaben Dhirubhai Ambani Hospital,madha near gyan kendra schhool, Jai Prakash Road, Seven Bungalows, Versova, K/W Ward, Mumbai Zone 3, Mumbai, Mumbai Suburban District, Maharashtra, 400053, India",
+        "countryCode": "",
+        "contactInfo": {
+          "address": "sathya udaiyar, Kokilaben Dhirubhai Ambani Hospital,madha near gyan kendra schhool, Jai Prakash Road, Seven Bungalows, Versova, K/W Ward, Mumbai Zone 3, Mumbai, Mumbai Suburban District, Maharashtra, 400053, India"
+        },
+        "officialWebsite": "https://www.openstreetmap.org/search?query=sathya%20udaiyar",
+        "sourceName": "OpenStreetMap Nominatim Community Directory",
+        "verificationStatus": "UNVERIFIED",
+        "verificationNote": "Unverified community map entry. Live operational status and phone number have not been verified against an official government registry.",
+        "lastCheckedAt": "2026-12-13T09:04:24.469Z"
+      },
+      {
+        "id": "osm-248325101",
+        "organizationName": "Kokilaben Dhirubhai Ambani Hospital",
+        "serviceCategory": "hospital",
+        "location": "Kokilaben Dhirubhai Ambani Hospital, Mumbai, madha near gyan kendra school, Jai Prakash Road, Seven Bungalows, Versova, K/W Ward, Mumbai Zone 3, Mumbai, Mumbai Suburban District, Maharashtra, 400053, India",
+        "countryCode": "",
+        "contactInfo": {
+          "address": "Kokilaben Dhirubhai Ambani Hospital, Mumbai, madha near gyan kendra school, Jai Prakash Road, Seven Bungalows, Versova, K/W Ward, Mumbai Zone 3, Mumbai, Mumbai Suburban District, Maharashtra, 400053, India"
+        },
+        "officialWebsite": "https://www.openstreetmap.org/search?query=Kokilaben%20Dhirubhai%20Ambani%20Hospital",
+        "sourceName": "OpenStreetMap Nominatim Community Directory",
+        "verificationStatus": "UNVERIFIED",
+        "verificationNote": "Unverified community map entry. Live operational status and phone number have not been verified against an official government registry.",
+        "lastCheckedAt": "2026-12-13T09:04:24.469Z"
+      },
+      {
+        "id": "osm-248343931",
+        "organizationName": "H.J. Doshi Ghatkopar Hindu Sabha Hospital",
+        "serviceCategory": "hospital",
+        "location": "H.J. Doshi Ghatkopar Hindu Sabha Hospital, near ghatkopar station, Sanitorium Lane, Kapol Wadi, Ghatkopar West, N Ward, Mumbai Zone 6, Mumbai, Mumbai Suburban District, Maharashtra, 400086, India",
+        "countryCode": "",
+        "contactInfo": {
+          "address": "H.J. Doshi Ghatkopar Hindu Sabha Hospital, near ghatkopar station, Sanitorium Lane, Kapol Wadi, Ghatkopar West, N Ward, Mumbai Zone 6, Mumbai, Mumbai Suburban District, Maharashtra, 400086, India"
+        },
+        "officialWebsite": "https://www.openstreetmap.org/search?query=H.J.%20Doshi%20Ghatkopar%20Hindu%20Sabha%20Hospital",
+        "sourceName": "OpenStreetMap Nominatim Community Directory",
+        "verificationStatus": "UNVERIFIED",
+        "verificationNote": "Unverified community map entry. Live operational status and phone number have not been verified against an official government registry.",
+        "lastCheckedAt": "2026-12-13T09:04:24.469Z"
+      },
+      {
+        "id": "osm-248417150",
+        "organizationName": "Ameeta Patil Nursing Home",
+        "serviceCategory": "hospital",
+        "location": "Ameeta Patil Nursing Home, Near Natraj Cinema Hall, Sharadbhau Acharya Marg, Phule Nagar, Chembur, M/W Ward, Mumbai Zone 5, Mumbai, Mumbai Suburban District, Maharashtra, 400071, India",
+        "countryCode": "",
+        "contactInfo": {
+          "address": "Ameeta Patil Nursing Home, Near Natraj Cinema Hall, Sharadbhau Acharya Marg, Phule Nagar, Chembur, M/W Ward, Mumbai Zone 5, Mumbai, Mumbai Suburban District, Maharashtra, 400071, India"
+        },
+        "officialWebsite": "https://www.openstreetmap.org/search?query=Ameeta%20Patil%20Nursing%20Home",
+        "sourceName": "OpenStreetMap Nominatim Community Directory",
+        "verificationStatus": "UNVERIFIED",
+        "verificationNote": "Unverified community map entry. Live operational status and phone number have not been verified against an official government registry.",
+        "lastCheckedAt": "2026-12-13T09:04:24.469Z"
+      }
+    ],
+    "verificationSources": [
+      {
+        "name": "Ministry of Home Affairs, Government of India",
+        "url": "https://112.gov.in",
+        "status": "VERIFIED_OFFICIAL",
+        "checkedAt": "2026-12-01T00:00:00.000Z"
+      },
+      {
+        "name": "NDMA Government of India Portal",
+        "url": "https://ndma.gov.in",
+        "status": "VERIFIED_OFFICIAL",
+        "checkedAt": "2026-12-01T00:00:00.000Z"
+      },
+      {
+        "name": "National Health Mission, Ministry of Health & Family Welfare",
+        "url": "https://nhm.gov.in",
+        "status": "VERIFIED_OFFICIAL",
+        "checkedAt": "2026-12-01T00:00:00.000Z"
+      },
+      {
+        "name": "Ministry of Home Affairs, Government of India",
+        "url": "https://112.gov.in",
+        "status": "VERIFIED_OFFICIAL",
+        "checkedAt": "2026-12-01T00:00:00.000Z"
+      },
+      {
+        "name": "Ministry of Women & Child Development / CHILDLINE India Foundation",
+        "url": "https://www.childlineindia.org",
+        "status": "VERIFIED_OFFICIAL",
+        "checkedAt": "2026-12-01T00:00:00.000Z"
+      },
+      {
+        "name": "IFRC Official Directory",
+        "url": "https://www.ifrc.org/national-societies-directory",
+        "status": "VERIFIED_OFFICIAL",
+        "checkedAt": "2026-12-01T00:00:00.000Z"
+      },
+      {
+        "name": "United Nations Office for the Coordination of Humanitarian Affairs (OCHA)",
+        "url": "https://reliefweb.int",
+        "status": "VERIFIED_OFFICIAL",
+        "checkedAt": "2026-12-01T00:00:00.000Z"
+      },
+      {
+        "name": "OpenStreetMap Nominatim Community Directory",
+        "url": "https://www.openstreetmap.org/search?query=sathya%20udaiyar",
+        "status": "UNVERIFIED",
+        "checkedAt": "2026-12-13T09:04:24.469Z"
+      },
+      {
+        "name": "OpenStreetMap Nominatim Community Directory",
+        "url": "https://www.openstreetmap.org/search?query=Kokilaben%20Dhirubhai%20Ambani%20Hospital",
+        "status": "UNVERIFIED",
+        "checkedAt": "2026-12-13T09:04:24.469Z"
+      },
+      {
+        "name": "OpenStreetMap Nominatim Community Directory",
+        "url": "https://www.openstreetmap.org/search?query=H.J.%20Doshi%20Ghatkopar%20Hindu%20Sabha%20Hospital",
+        "status": "UNVERIFIED",
+        "checkedAt": "2026-12-13T09:04:24.469Z"
+      },
+      {
+        "name": "OpenStreetMap Nominatim Community Directory",
+        "url": "https://www.openstreetmap.org/search?query=Ameeta%20Patil%20Nursing%20Home",
+        "status": "UNVERIFIED",
+        "checkedAt": "2026-12-13T09:04:24.469Z"
+      }
+    ],
+    "redactedForPublicShare": true,
+    "preliminaryNotice": "PRELIMINARY AI-ASSISTED INTELLIGENCE REPORT: Urgency estimates, classifications, and recommendations require verification by qualified human responders and official emergency authorities before operational dispatch."
+  }
+]

@@ -250,7 +250,9 @@ function renderUnicodeCanvasPdf(
 
   const ensureSpace = (neededPx: number) => {
     if (y + neededPx > canvasH - 48 * scale) {
+      const currentFont = current.ctx.font;
       current = createPageCanvas();
+      current.ctx.font = currentFont;
       pages.push(current.canvas);
       y = 48 * scale;
     }

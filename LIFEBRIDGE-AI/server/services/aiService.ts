@@ -142,7 +142,10 @@ const EMERGENCY_ANALYSIS_JSON_SCHEMA = {
 
 function buildSystemPrompt(outputLanguage: LanguageCode, outputLocale?: string): string {
   const targetLanguageLabel = LANGUAGE_NAME_MAP.get(outputLanguage) || 'English';
-  const localeNote = outputLocale ? ` (locale: ${sanitizeUntrustedText(outputLocale)})` : '';
+  const isLocaleTag = outputLocale
+    ? /^[A-Za-z]{2,3}(?:-[A-Za-z0-9]{2,8})*$/.test(outputLocale)
+    : false;
+  const localeNote = isLocaleTag ? ` (locale: ${outputLocale})` : '';
 
   return [
     'You are LIFEBRIDGE AI Emergency Intelligence Analyst, a cautious, structured triage and incident-structuring engine.',
@@ -242,9 +245,9 @@ export class OpenRouterAIService implements EmergencyAIService {
       );
     }
 
-    let data: { text?: unknown };
+    let data: unknown;
     try {
-      data = (await response.json()) as { text?: unknown };
+      data = await response.json();
     } catch {
       throw new AIServiceError(
         'AI_MALFORMED_TRANSCRIPTION',
@@ -254,7 +257,16 @@ export class OpenRouterAIService implements EmergencyAIService {
       );
     }
 
-    if (typeof data.text !== 'string' || !data.text.trim()) {
+    if (!data || typeof data !== 'object' || !('text' in data) || typeof data.text !== 'string') {
+      throw new AIServiceError(
+        'AI_MALFORMED_TRANSCRIPTION',
+        'OpenRouter returned an invalid audio transcription response.',
+        502,
+        true,
+      );
+    }
+
+    if (!data.text.trim()) {
       throw new AIServiceError(
         'AI_EMPTY_TRANSCRIPTION',
         'OpenRouter returned an empty audio transcription.',
@@ -386,13 +398,44 @@ export class OpenRouterAIService implements EmergencyAIService {
         );
       }
 
-      const data = (await response.json()) as {
-        choices?: Array<{ message?: { content?: string | Array<{ type?: string; text?: string }> } }>;
-      };
+      let data: unknown;
+      try {
+        data = await response.json();
+      } catch {
+        throw new AIServiceError(
+          'AI_MALFORMED_JSON',
+          'AI gateway returned malformed JSON that could not be safely parsed.',
+          502,
+          true,
+        );
+      }
 
-      const rawContent = data?.choices?.[0]?.message?.content;
+      const choices =
+        data && typeof data === 'object' && 'choices' in data && Array.isArray(data.choices)
+          ? data.choices
+          : [];
+      const firstChoice = choices[0];
+      const message =
+        firstChoice &&
+        typeof firstChoice === 'object' &&
+        'message' in firstChoice &&
+        firstChoice.message &&
+        typeof firstChoice.message === 'object'
+          ? firstChoice.message
+          : null;
+      const rawContent =
+        message && 'content' in message ? message.content : undefined;
       const contentText = Array.isArray(rawContent)
-        ? rawContent.map((c) => c.text || '').join('')
+        ? rawContent
+            .map((part) =>
+              part &&
+              typeof part === 'object' &&
+              'text' in part &&
+              typeof part.text === 'string'
+                ? part.text
+                : '',
+            )
+            .join('')
         : typeof rawContent === 'string'
           ? rawContent
           : '';

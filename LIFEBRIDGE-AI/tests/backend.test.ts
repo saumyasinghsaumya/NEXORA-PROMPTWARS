@@ -498,6 +498,23 @@ describe('LIFEBRIDGE AI Backend API & AI Integration Tests', () => {
     await expect(fs.readFile(reportPath, 'utf8')).resolves.toBe('{invalid json');
   });
 
+  it('preserves a report when first-time store reads race with report creation', async () => {
+    const reportService = new ReportService(path.join(tmpDir, 'concurrent-reports.json'));
+    const payload = {
+      analysis: makeSampleAnalysis(),
+      evidenceSummary: [{ kind: 'text' as const, label: 'Concurrent initial report' }],
+      recommendedResources: [],
+    };
+
+    const initialReads = Array.from({ length: 10 }, () => reportService.listReports());
+    const createdReport = reportService.createReport(payload);
+    await Promise.all([...initialReads, createdReport]);
+
+    const savedReports = await reportService.listReports();
+    expect(savedReports.total).toBe(1);
+    expect(savedReports.items[0].evidenceSummary[0].label).toBe('Concurrent initial report');
+  });
+
   it('allows report writes to recover after a failed queued write', async () => {
     const reportPath = path.join(tmpDir, 'reports.json');
     await fs.mkdir(reportPath);
@@ -513,6 +530,25 @@ describe('LIFEBRIDGE AI Backend API & AI Integration Tests', () => {
 
     const report = await reportService.createReport(payload);
     expect(await reportService.getReportById(report.id)).toEqual(report);
+  });
+
+  it('uses the client submission ID to prevent duplicate offline report creation', async () => {
+    const reportService = new ReportService(path.join(tmpDir, 'reports.json'));
+    const payload = {
+      analysis: makeSampleAnalysis(),
+      evidenceSummary: [{ kind: 'text' as const, label: 'Offline description' }],
+      recommendedResources: [],
+      clientSubmissionId: 'offline-draft-123',
+    };
+
+    const [first, retry] = await Promise.all([
+      reportService.createReport(payload),
+      reportService.createReport(payload),
+    ]);
+
+    expect(retry.id).toBe(first.id);
+    expect((await reportService.listReports()).total).toBe(1);
+    expect(first.clientSubmissionId).toBe('offline-draft-123');
   });
 
   it('enforces the aggregate upload limit based on received file sizes', () => {

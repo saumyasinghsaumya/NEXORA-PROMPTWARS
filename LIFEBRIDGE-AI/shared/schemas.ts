@@ -149,10 +149,12 @@ export const CreateReportRequestSchema = z.object({
   evidenceSummary: z.array(EvidenceSummarySchema).max(15),
   recommendedResources: z.array(ResourceItemSchema).max(25),
   redactSensitiveInfo: z.boolean().optional().default(true),
+  clientSubmissionId: z.string().min(1).max(80).optional(),
 });
 
 export const IncidentReportSchema = z.object({
   id: z.string().min(1),
+  clientSubmissionId: z.string().min(1).max(80).optional(),
   createdAt: z.string().min(1),
   outputLanguage: z.string().min(1),
   detectedLanguage: z.string().min(1),

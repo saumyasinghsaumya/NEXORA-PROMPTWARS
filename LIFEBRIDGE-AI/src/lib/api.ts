@@ -231,6 +231,7 @@ export async function createIncidentReport(params: {
   evidenceSummary: EvidenceSummary[];
   recommendedResources: ResourceItem[];
   redactSensitiveInfo?: boolean;
+  clientSubmissionId?: string;
 }): Promise<IncidentReport> {
   const response = await fetch('/api/reports', {
     method: 'POST',

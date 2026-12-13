@@ -10,6 +10,7 @@ const ResourcesPage = lazy(() => import('./pages/ResourcesPage'));
 const ReportsPage = lazy(() => import('./pages/ReportsPage'));
 const ReportDetailPage = lazy(() => import('./pages/ReportDetailPage'));
 const AboutPage = lazy(() => import('./pages/AboutPage'));
+const DraftsPage = lazy(() => import('./pages/DraftsPage'));
 
 function RouteLoadingFallback() {
   const { t } = useTranslation();
@@ -30,6 +31,7 @@ export function AppRoutes() {
           <Route path="/resources" element={<ResourcesPage />} />
           <Route path="/reports" element={<ReportsPage />} />
           <Route path="/reports/:id" element={<ReportDetailPage />} />
+          <Route path="/drafts" element={<DraftsPage />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="*" element={<HomePage />} />
         </Routes>

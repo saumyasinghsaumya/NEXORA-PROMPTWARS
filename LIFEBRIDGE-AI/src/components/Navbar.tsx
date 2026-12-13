@@ -1,19 +1,28 @@
-import { Menu, X } from 'lucide-react';
-import { useState } from 'react';
+import { Download, Menu, X } from 'lucide-react';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, NavLink } from 'react-router-dom';
 import { SUPPORTED_LANGUAGES } from '../../shared/schemas';
 import { BrandLogo } from './BrandLogo';
 
+interface DeferredInstallPrompt extends Event {
+  prompt: () => Promise<void>;
+  userChoice: Promise<{ outcome: 'accepted' | 'dismissed'; platform: string }>;
+}
+
 export function Navbar() {
   const { t, i18n } = useTranslation();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [installPrompt, setInstallPrompt] = useState<DeferredInstallPrompt | null>(null);
+  const [instructionsOpen, setInstructionsOpen] = useState(false);
+  const [isInstalled, setIsInstalled] = useState(false);
 
   const navLinks = [
     { to: '/', label: t('nav.overview'), end: true },
     { to: '/analyze', label: t('nav.analyze') },
     { to: '/resources', label: t('nav.resources') },
     { to: '/reports', label: t('nav.reports') },
+    { to: '/drafts', label: t('nav.offlineDrafts') },
     { to: '/about', label: t('nav.about') },
   ];
 
@@ -21,7 +30,67 @@ export function Navbar() {
     void i18n.changeLanguage(langCode);
   };
 
+  useEffect(() => {
+    const isStandalone =
+      (typeof window.matchMedia === 'function' &&
+        window.matchMedia('(display-mode: standalone)').matches) ||
+      (window.navigator as Navigator & { standalone?: boolean }).standalone === true;
+    setIsInstalled(isStandalone);
+
+    const handleInstallPrompt = (event: Event) => {
+      const promptEvent = event as DeferredInstallPrompt;
+      promptEvent.preventDefault();
+      setInstallPrompt(promptEvent);
+    };
+    const handleAppInstalled = () => {
+      setIsInstalled(true);
+      setInstallPrompt(null);
+    };
+
+    window.addEventListener('beforeinstallprompt', handleInstallPrompt);
+    window.addEventListener('appinstalled', handleAppInstalled);
+    return () => {
+      window.removeEventListener('beforeinstallprompt', handleInstallPrompt);
+      window.removeEventListener('appinstalled', handleAppInstalled);
+    };
+  }, []);
+
+  const handleInstallClick = async () => {
+    if (!installPrompt) {
+      setInstructionsOpen(true);
+      return;
+    }
+
+    try {
+      await installPrompt.prompt();
+      const choice = await installPrompt.userChoice;
+      setInstallPrompt(null);
+      if (choice.outcome === 'dismissed') setInstructionsOpen(true);
+    } catch {
+      setInstallPrompt(null);
+      setInstructionsOpen(true);
+    }
+  };
+
+  const renderInstallButton = (mobile = false) =>
+    !isInstalled && (
+      <button
+        type="button"
+        aria-label={t('installApp.label')}
+        onClick={() => void handleInstallClick()}
+        className={
+          mobile
+            ? 'flex w-full items-center gap-2.5 px-3 py-2.5 text-sm font-medium text-[#FAF6F0] hover:bg-[#3D2E27]'
+            : 'hidden sm:inline-flex items-center justify-center gap-2 h-9 px-2.5 text-xs font-semibold border border-[#CBB8A0]/50 rounded-[2px] text-[#FAF6F0] hover:border-[#ECB914] hover:bg-[#3D2E27] transition-colors'
+        }
+      >
+        <Download className="w-4 h-4 shrink-0" aria-hidden="true" />
+        <span className={mobile ? '' : 'hidden xl:inline'}>{t('installApp.label')}</span>
+      </button>
+    );
+
   return (
+    <>
     <header className="sticky top-0 z-40 bg-[#4F3D35] text-[#FAF6F0] border-b border-[#9D8108]">
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-6">
         {/* Zone 1: Brand Mark & Wordmark */}
@@ -55,6 +124,7 @@ export function Navbar() {
 
         {/* Zone 3: Language Selector + Primary CTA */}
         <div className="flex items-center gap-3 shrink-0">
+          {renderInstallButton()}
           <div className="flex items-center">
             <label htmlFor="lifebridge-lang-select" className="sr-only">
               {t('nav.languageLabel')}
@@ -80,7 +150,6 @@ export function Navbar() {
           >
             {t('nav.startAnalysis')}
           </Link>
-
           <button
             type="button"
             aria-label={t('nav.menuToggle')}
@@ -123,8 +192,50 @@ export function Navbar() {
           >
             {t('nav.startAnalysis')}
           </Link>
+          {renderInstallButton(true)}
         </nav>
       )}
     </header>
+    {instructionsOpen && (
+      <div
+        className="fixed inset-0 z-[60] flex items-center justify-center bg-[#241B17]/70 p-4"
+        onKeyDown={(event) => {
+          if (event.key === 'Escape') setInstructionsOpen(false);
+        }}
+      >
+        <section
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="install-app-title"
+          className="w-full max-w-lg border border-[#CBB8A0] bg-[#FAF6F0] text-[#241B17] shadow-xl"
+        >
+          <div className="flex items-start justify-between gap-4 border-b border-[#CBB8A0] bg-[#F3ECE2] p-5">
+            <div className="space-y-1">
+              <h2 id="install-app-title" className="text-lg font-serif font-semibold">
+                {t('installApp.title')}
+              </h2>
+              <p className="text-sm leading-relaxed text-[#4F3D35]">
+                {t('installApp.description')}
+              </p>
+            </div>
+            <button
+              type="button"
+              autoFocus
+              onClick={() => setInstructionsOpen(false)}
+              aria-label={t('installApp.close')}
+              className="border border-[#CBB8A0] p-1.5 text-[#4F3D35] hover:bg-[#FAF6F0]"
+            >
+              <X className="h-4 w-4" aria-hidden="true" />
+            </button>
+          </div>
+          <div className="space-y-3 p-5 text-sm leading-relaxed text-[#4F3D35]">
+            <p>{t('installApp.desktop')}</p>
+            <p>{t('installApp.android')}</p>
+            <p>{t('installApp.ios')}</p>
+          </div>
+        </section>
+      </div>
+    )}
+    </>
   );
 }

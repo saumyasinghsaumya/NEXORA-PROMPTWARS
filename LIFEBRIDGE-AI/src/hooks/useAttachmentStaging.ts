@@ -15,7 +15,8 @@ export interface StagedAttachment {
 type AttachmentError =
   | 'workspace.errors.tooManyFiles'
   | 'workspace.errors.fileTooLarge'
-  | 'workspace.errors.invalidType';
+  | 'workspace.errors.invalidType'
+  | 'workspace.errors.generic';
 
 function revokePreviews(items: StagedAttachment[]): void {
   for (const item of items) {
@@ -28,10 +29,15 @@ export function useAttachmentStaging(onError: (code: AttachmentError | null) => 
   const [isCompressing, setIsCompressing] = useState(false);
   const attachmentsRef = useRef<StagedAttachment[]>([]);
   const pendingCountRef = useRef(0);
+  const mountedRef = useRef(true);
 
   useEffect(
-    () => () => {
-      revokePreviews(attachmentsRef.current);
+    () => {
+      mountedRef.current = true;
+      return () => {
+        mountedRef.current = false;
+        revokePreviews(attachmentsRef.current);
+      };
     },
     [],
   );
@@ -62,6 +68,10 @@ export function useAttachmentStaging(onError: (code: AttachmentError | null) => 
           }
 
           const processed = await compressImageIfNeeded(rawFile);
+          if (!mountedRef.current) {
+            revokePreviews(nextItems);
+            return;
+          }
           const mime = processed.type.toLowerCase();
           const kind: StagedAttachment['kind'] = mime.startsWith('image/')
             ? 'image'
@@ -79,14 +89,17 @@ export function useAttachmentStaging(onError: (code: AttachmentError | null) => 
           });
         }
 
-        if (nextItems.length > 0) {
+        if (nextItems.length > 0 && mountedRef.current) {
           const updated = [...attachmentsRef.current, ...nextItems];
           attachmentsRef.current = updated;
           setAttachments(updated);
         }
+      } catch {
+        revokePreviews(nextItems);
+        if (mountedRef.current) onError('workspace.errors.generic');
       } finally {
         pendingCountRef.current -= incomingArray.length;
-        setIsCompressing(pendingCountRef.current > 0);
+        if (mountedRef.current) setIsCompressing(pendingCountRef.current > 0);
       }
     },
     [onError],

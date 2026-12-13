@@ -34,20 +34,39 @@ function generateReportId(): string {
 export class ReportService {
   private readonly filePath: string;
   private writeQueue: Promise<void> = Promise.resolve();
+  private storeInitialization: Promise<void> | null = null;
 
   constructor(filePath: string) {
     this.filePath = path.resolve(filePath);
   }
 
   private async ensureStore(): Promise<IncidentReport[]> {
+    if (!this.storeInitialization) {
+      this.storeInitialization = (async () => {
+        try {
+          await fs.access(this.filePath);
+        } catch (err: unknown) {
+          if (err instanceof Error && 'code' in err && err.code === 'ENOENT') {
+            await fs.mkdir(path.dirname(this.filePath), { recursive: true });
+            await fs.writeFile(this.filePath, '[]', 'utf8');
+            return;
+          }
+          throw err;
+        }
+      })().catch((error: unknown) => {
+        this.storeInitialization = null;
+        throw error;
+      });
+    }
+    await this.storeInitialization;
+
     let raw: string;
     try {
       raw = await fs.readFile(this.filePath, 'utf8');
     } catch (err: unknown) {
       if (err instanceof Error && 'code' in err && err.code === 'ENOENT') {
-        await fs.mkdir(path.dirname(this.filePath), { recursive: true });
-        await fs.writeFile(this.filePath, '[]', 'utf8');
-        return [];
+        this.storeInitialization = null;
+        return this.ensureStore();
       }
       throw err;
     }
@@ -75,7 +94,13 @@ export class ReportService {
 
   async createReport(rawPayload: unknown): Promise<IncidentReport> {
     const parsedInput = CreateReportRequestSchema.parse(rawPayload);
-    const { analysis, evidenceSummary, recommendedResources, redactSensitiveInfo } = parsedInput;
+    const {
+      analysis,
+      evidenceSummary,
+      recommendedResources,
+      redactSensitiveInfo,
+      clientSubmissionId,
+    } = parsedInput;
 
     const sanitizeText = (value: string) => (redactSensitiveInfo ? redactPII(value) : value);
     const sanitizeNestedStrings = <T>(value: T): T => {
@@ -107,6 +132,7 @@ export class ReportService {
 
     const report: IncidentReport = IncidentReportSchema.parse({
       id: generateReportId(),
+      ...(clientSubmissionId ? { clientSubmissionId } : {}),
       createdAt: new Date().toISOString(),
       outputLanguage: analysis.outputLanguage,
       detectedLanguage: analysis.detectedLanguage,
@@ -129,8 +155,18 @@ export class ReportService {
         'PRELIMINARY AI-ASSISTED INTELLIGENCE REPORT: Urgency estimates, classifications, and recommendations require verification by qualified human responders and official emergency authorities before operational dispatch.',
     });
 
+    let resultReport = report;
     const writeOperation = this.writeQueue.catch(() => undefined).then(async () => {
       const existing = await this.ensureStore();
+      if (clientSubmissionId) {
+        const alreadyCreated = existing.find(
+          (saved) => saved.clientSubmissionId === clientSubmissionId,
+        );
+        if (alreadyCreated) {
+          resultReport = alreadyCreated;
+          return;
+        }
+      }
       existing.unshift(report);
       // Retain most recent 500 reports
       const bounded = existing.slice(0, 500);
@@ -139,7 +175,7 @@ export class ReportService {
 
     this.writeQueue = writeOperation;
     await writeOperation;
-    return report;
+    return resultReport;
   }
 
   async listReports(page = 1, limit = 10): Promise<{

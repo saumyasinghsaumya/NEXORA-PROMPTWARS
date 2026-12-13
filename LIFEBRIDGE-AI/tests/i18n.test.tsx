@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import fs from 'fs';
 import path from 'path';
-import { act, render, screen, waitFor } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -178,7 +178,6 @@ describe('LIFEBRIDGE AI Centralized 10-Language i18n Audit & E2E Journey Tests',
   });
 
   it('switches immediately across all 10 languages, updates html lang/dir, persists localStorage, and leaves zero English UI copy', async () => {
-    const user = userEvent.setup();
     render(
       <MemoryRouter initialEntries={['/']}>
         <AppRoutes />
@@ -188,7 +187,7 @@ describe('LIFEBRIDGE AI Centralized 10-Language i18n Audit & E2E Journey Tests',
     const langSelect = screen.getByLabelText(/Interface language/i);
 
     for (const lang of SUPPORTED_LANGUAGES) {
-      await user.selectOptions(langSelect, lang.code);
+      fireEvent.change(langSelect, { target: { value: lang.code } });
       const bundle = resources[lang.code];
 
       await waitFor(() => {

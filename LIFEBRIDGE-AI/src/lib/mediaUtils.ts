@@ -21,6 +21,8 @@ const ALLOWED_EXTENSIONS = [
   '.md',
 ];
 
+export const SUPPORTED_FILE_ACCEPT = ALLOWED_EXTENSIONS.join(',');
+
 export function isSupportedFile(file: File): { valid: boolean; reason?: 'type' | 'size' } {
   const ext = '.' + (file.name.split('.').pop() || '').toLowerCase();
   const mime = (file.type || '').split(';')[0].trim().toLowerCase();
