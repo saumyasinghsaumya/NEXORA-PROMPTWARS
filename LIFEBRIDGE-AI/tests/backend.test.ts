@@ -7,6 +7,7 @@ import type { EmergencyAnalysis } from '../shared/schemas.ts';
 import { createApp } from '../server/app.ts';
 import { loadServerConfig, type ServerConfig } from '../server/config.ts';
 import { OpenRouterAIService, type EmergencyAIService } from '../server/services/aiService.ts';
+import { exceedsTotalUploadLimit, MAX_TOTAL_UPLOAD_BYTES } from '../server/middleware/upload.ts';
 import { ReportService } from '../server/services/reportService.ts';
 import { ResourceDiscoveryService } from '../server/services/resourceService.ts';
 
@@ -437,6 +438,104 @@ describe('LIFEBRIDGE AI Backend API & AI Integration Tests', () => {
     expect(mockOsmFetch).toHaveBeenCalledTimes(1);
   });
 
+  it('ignores malformed Nominatim place records', async () => {
+    const resourceService = new ResourceDiscoveryService({
+      fetchImpl: vi.fn().mockResolvedValue({
+        ok: true,
+        json: async () => [{ place_id: 'invalid', display_name: 'Clinic, Test City' }],
+      }) as unknown as typeof fetch,
+      enableLiveDirectoryLookup: true,
+    });
+
+    const result = await resourceService.searchResources({
+      location: 'Remote Test City',
+      category: 'hospital',
+      includeUnverifiedDirectory: true,
+    });
+
+    expect(result.unverifiedDirectoryResources).toEqual([]);
+  });
+
+  it('aborts timed-out Nominatim requests and returns no unverified listings', async () => {
+    vi.useFakeTimers();
+    try {
+      const mockOsmFetch = vi.fn(
+        (_input: RequestInfo | URL, init?: RequestInit) =>
+          new Promise<Response>((_resolve, reject) => {
+            init?.signal?.addEventListener(
+              'abort',
+              () => reject(new DOMException('The operation was aborted.', 'AbortError')),
+              { once: true },
+            );
+          }),
+      );
+      const resourceService = new ResourceDiscoveryService({
+        fetchImpl: mockOsmFetch,
+        enableLiveDirectoryLookup: true,
+      });
+
+      const lookup = resourceService.searchResources({
+        location: 'Remote Test City',
+        category: 'hospital',
+        includeUnverifiedDirectory: true,
+      });
+      await vi.advanceTimersByTimeAsync(3500);
+      const result = await lookup;
+
+      expect(mockOsmFetch).toHaveBeenCalledTimes(1);
+      expect(result.unverifiedDirectoryResources).toEqual([]);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('rejects malformed report-store data instead of treating it as an empty store', async () => {
+    const reportPath = path.join(tmpDir, 'reports.json');
+    await fs.writeFile(reportPath, '{invalid json', 'utf8');
+    const reportService = new ReportService(reportPath);
+
+    await expect(reportService.listReports()).rejects.toThrow('report store contains invalid JSON');
+    await expect(fs.readFile(reportPath, 'utf8')).resolves.toBe('{invalid json');
+  });
+
+  it('allows report writes to recover after a failed queued write', async () => {
+    const reportPath = path.join(tmpDir, 'reports.json');
+    await fs.mkdir(reportPath);
+    const reportService = new ReportService(reportPath);
+    const payload = {
+      analysis: makeSampleAnalysis(),
+      evidenceSummary: [{ kind: 'text' as const, label: 'Caller description' }],
+      recommendedResources: [],
+    };
+
+    await expect(reportService.createReport(payload)).rejects.toThrow();
+    await fs.rm(reportPath, { recursive: true });
+
+    const report = await reportService.createReport(payload);
+    expect(await reportService.getReportById(report.id)).toEqual(report);
+  });
+
+  it('enforces the aggregate upload limit based on received file sizes', () => {
+    expect(exceedsTotalUploadLimit([{ size: MAX_TOTAL_UPLOAD_BYTES - 1 }, { size: 1 }])).toBe(false);
+    expect(exceedsTotalUploadLimit([{ size: MAX_TOTAL_UPLOAD_BYTES }, { size: 1 }])).toBe(true);
+  });
+
+  it('normalizes invalid HTTP error statuses to an internal server error', async () => {
+    const config = makeTestConfig(tmpDir);
+    const reportService = new ReportService(config.reportsFilePath);
+    vi.spyOn(reportService, 'listReports').mockRejectedValue(
+      Object.assign(new Error('internal failure'), { status: 700 }),
+    );
+    const app = createApp({ config, reportService });
+
+    const res = await request(app).get('/api/reports');
+    expect(res.status).toBe(500);
+    expect(res.body.error).toEqual({
+      code: 'INTERNAL_SERVER_ERROR',
+      message: 'An unexpected server error occurred.',
+    });
+  });
+
   it('creates, paginates, retrieves, and redacts PII in incident reports', async () => {
     const config = makeTestConfig(tmpDir);
     const reportService = new ReportService(config.reportsFilePath);
@@ -460,7 +559,9 @@ describe('LIFEBRIDGE AI Backend API & AI Integration Tests', () => {
     const createRes = await request(app).post('/api/reports').send({
       analysis: analysisWithPii,
       reportedLocation: 'Sector 4',
-      evidenceSummary: [{ kind: 'text', label: 'Caller description' }],
+      evidenceSummary: [
+        { kind: 'text', label: 'Caller john.doe@example.com +91-9876543210' },
+      ],
       recommendedResources: [],
       redactSensitiveInfo: true,
     });
@@ -471,6 +572,8 @@ describe('LIFEBRIDGE AI Backend API & AI Integration Tests', () => {
     expect(createRes.body.report.summary).toContain('[REDACTED_PHONE]');
     expect(JSON.stringify(createRes.body.report.analysis)).not.toContain('john.doe@example.com');
     expect(JSON.stringify(createRes.body.report.analysis)).not.toContain('+91-9876543210');
+    expect(createRes.body.report.evidenceSummary[0].label).toContain('[REDACTED_EMAIL]');
+    expect(createRes.body.report.evidenceSummary[0].label).toContain('[REDACTED_PHONE]');
 
     const listRes = await request(app).get('/api/reports?page=1&limit=10');
     expect(listRes.status).toBe(200);

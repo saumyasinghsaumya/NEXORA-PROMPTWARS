@@ -102,7 +102,11 @@ export function createApp(deps: AppDependencies = {}) {
       res: express.Response,
       _next: express.NextFunction,
     ) => {
-      if (err instanceof SyntaxError && (err as { type?: string }).type === 'entity.parse.failed') {
+      if (
+        err instanceof SyntaxError &&
+        'type' in err &&
+        err.type === 'entity.parse.failed'
+      ) {
         res.status(400).json({
           error: {
             code: 'INVALID_JSON',
@@ -112,14 +116,24 @@ export function createApp(deps: AppDependencies = {}) {
         return;
       }
 
+      const errorStatus =
+        typeof err === 'object' && err !== null && 'status' in err
+          ? err.status
+          : undefined;
       const status =
-        typeof (err as { status?: number })?.status === 'number'
-          ? (err as { status: number }).status
+        typeof errorStatus === 'number' &&
+        Number.isInteger(errorStatus) &&
+        errorStatus >= 400 &&
+        errorStatus <= 599
+          ? errorStatus
           : 500;
       res.status(status).json({
         error: {
-          code: 'INTERNAL_SERVER_ERROR',
-          message: status >= 500 ? 'An unexpected server error occurred.' : 'Bad request.',
+          code: status >= 500 ? 'INTERNAL_SERVER_ERROR' : 'REQUEST_FAILED',
+          message:
+            status >= 500
+              ? 'An unexpected server error occurred.'
+              : 'The request could not be processed.',
         },
       });
     },

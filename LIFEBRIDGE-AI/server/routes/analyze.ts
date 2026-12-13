@@ -4,7 +4,11 @@ import multer from 'multer';
 import { z } from 'zod';
 import { LanguageCodeSchema } from '../../shared/schemas.ts';
 import type { ServerConfig } from '../config.ts';
-import { createUploadMiddleware, MAX_TOTAL_UPLOAD_BYTES } from '../middleware/upload.ts';
+import {
+  createUploadMiddleware,
+  exceedsTotalUploadLimit,
+  MAX_TOTAL_UPLOAD_BYTES,
+} from '../middleware/upload.ts';
 import { AIServiceError, type EmergencyAIService } from '../services/aiService.ts';
 import {
   buildMultimodalParts,
@@ -45,35 +49,76 @@ export function createAnalyzeRouter(deps: {
           return;
         }
         upload.array('attachments', deps.config.maxFilesPerRequest)(req, res, (err) => {
+          const uploadedFiles = Array.isArray(req.files)
+            ? (req.files as Express.Multer.File[])
+            : [];
+          const removeUploadedFiles = async () => {
+            await Promise.all(
+              uploadedFiles
+                .filter((file) => Boolean(file.path))
+                .map(async (file) => {
+                  try {
+                    await fs.unlink(file.path);
+                  } catch (cleanupError) {
+                    if (
+                      !(cleanupError instanceof Error) ||
+                      !('code' in cleanupError) ||
+                      cleanupError.code !== 'ENOENT'
+                    ) {
+                      throw cleanupError;
+                    }
+                  }
+                }),
+            );
+          };
+
           if (err instanceof multer.MulterError) {
-            if (err.code === 'LIMIT_FILE_SIZE') {
-              res.status(413).json({
-                error: {
-                  code: 'FILE_TOO_LARGE',
-                  message: 'One or more uploaded attachments exceed the maximum allowed file size.',
-                },
-              });
-              return;
-            }
-            if (err.code === 'LIMIT_FILE_COUNT') {
-              res.status(400).json({
-                error: {
-                  code: 'TOO_MANY_FILES',
-                  message: `Maximum ${deps.config.maxFilesPerRequest} attachments are allowed per analysis.`,
-                },
-              });
-              return;
-            }
-            res.status(400).json({
-              error: {
-                code: 'UPLOAD_ERROR',
-                message: 'Invalid multipart upload request.',
-              },
-            });
+            void removeUploadedFiles()
+              .then(() => {
+                if (err.code === 'LIMIT_FILE_SIZE') {
+                  res.status(413).json({
+                    error: {
+                      code: 'FILE_TOO_LARGE',
+                      message:
+                        'One or more uploaded attachments exceed the maximum allowed file size.',
+                    },
+                  });
+                  return;
+                }
+                if (err.code === 'LIMIT_FILE_COUNT') {
+                  res.status(400).json({
+                    error: {
+                      code: 'TOO_MANY_FILES',
+                      message: `Maximum ${deps.config.maxFilesPerRequest} attachments are allowed per analysis.`,
+                    },
+                  });
+                  return;
+                }
+                res.status(400).json({
+                  error: {
+                    code: 'UPLOAD_ERROR',
+                    message: 'Invalid multipart upload request.',
+                  },
+                });
+              })
+              .catch(next);
             return;
           }
           if (err) {
-            next(err);
+            void removeUploadedFiles().then(() => next(err)).catch(next);
+            return;
+          }
+          if (exceedsTotalUploadLimit(uploadedFiles)) {
+            void removeUploadedFiles()
+              .then(() => {
+                res.status(413).json({
+                  error: {
+                    code: 'TOTAL_UPLOAD_TOO_LARGE',
+                    message: 'The combined attachment size exceeds the 35 MB request limit.',
+                  },
+                });
+              })
+              .catch(next);
             return;
           }
           next();

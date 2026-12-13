@@ -1,13 +1,5 @@
-import {
-  FileText,
-  Mic,
-  Paperclip,
-  RefreshCw,
-  Square,
-  Trash2,
-  Upload,
-} from 'lucide-react';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { RefreshCw } from 'lucide-react';
+import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useSearchParams } from 'react-router-dom';
 import {
@@ -16,25 +8,18 @@ import {
   type LanguageCode,
 } from '../../shared/schemas';
 import { AnalysisResultsView } from '../components/AnalysisResultsView';
+import { AttachmentDropzone } from '../components/AttachmentDropzone';
+import { useAttachmentStaging } from '../hooks/useAttachmentStaging';
+import { useAudioRecorder } from '../hooks/useAudioRecorder';
 import {
   analyzeIncidentWithProgress,
   ApiClientError,
   createIncidentReport,
   type AnalyzeResponse,
 } from '../lib/api';
-import {
-  compressImageIfNeeded,
-  formatBytes,
-  getExtensionForAudioMime,
-  isSupportedFile,
-  MAX_ATTACHMENTS,
-} from '../lib/mediaUtils';
 
-interface StagedAttachment {
-  id: string;
-  file: File;
-  kind: 'image' | 'audio' | 'document';
-  previewUrl?: string;
+function getSupportedLanguage(language: string): LanguageCode {
+  return SUPPORTED_LANGUAGES.find((item) => item.code === language)?.code ?? 'en';
 }
 
 export default function AnalyzePage() {
@@ -43,23 +28,11 @@ export default function AnalyzePage() {
 
   const [description, setDescription] = useState('');
   const [reportedLocation, setReportedLocation] = useState('');
-  const [outputLanguage, setOutputLanguage] = useState<LanguageCode>(
-    (SUPPORTED_LANGUAGES.some((l) => l.code === i18n.language)
-      ? i18n.language
-      : 'en') as LanguageCode,
+  const [outputLanguage, setOutputLanguage] = useState<LanguageCode>(() =>
+    getSupportedLanguage(i18n.language),
   );
 
-  const [attachments, setAttachments] = useState<StagedAttachment[]>([]);
-  const [isDragging, setIsDragging] = useState(false);
-  const [isCompressing, setIsCompressing] = useState(false);
   const [demoBannerVisible, setDemoBannerVisible] = useState(false);
-
-  // Audio recording state
-  const [isRecording, setIsRecording] = useState(false);
-  const [recordingSeconds, setRecordingSeconds] = useState(0);
-  const mediaRecorderRef = useRef<MediaRecorder | null>(null);
-  const audioChunksRef = useRef<Blob[]>([]);
-  const recordingTimerRef = useRef<number | null>(null);
 
   // Analysis request state
   const [status, setStatus] = useState<'idle' | 'uploading' | 'processing' | 'done' | 'error'>('idle');
@@ -71,90 +44,21 @@ export default function AnalyzePage() {
   const [savingReport, setSavingReport] = useState(false);
   const [savedReport, setSavedReport] = useState<IncidentReport | null>(null);
 
-  const fileInputRef = useRef<HTMLInputElement | null>(null);
-  const numberFmt = new Intl.NumberFormat(i18n.language);
+  const {
+    attachments,
+    isCompressing,
+    addFiles,
+    removeAttachment,
+    replaceAttachments,
+    clearAttachments,
+  } = useAttachmentStaging(setErrorCode);
+  const { isRecording, recordingSeconds, startAudioRecording, stopAudioRecording } =
+    useAudioRecorder((file) => addFiles([file]), setErrorCode);
   const percentFmt = new Intl.NumberFormat(i18n.language, { style: 'percent' });
 
   useEffect(() => {
-    if (SUPPORTED_LANGUAGES.some((l) => l.code === i18n.language)) {
-      setOutputLanguage(i18n.language as LanguageCode);
-    }
+    setOutputLanguage(getSupportedLanguage(i18n.language));
   }, [i18n.language]);
-
-  const cleanupAttachments = useCallback((items: StagedAttachment[]) => {
-    for (const item of items) {
-      if (item.previewUrl) {
-        URL.revokeObjectURL(item.previewUrl);
-      }
-    }
-  }, []);
-
-  const attachmentsRef = useRef<StagedAttachment[]>([]);
-  useEffect(() => {
-    attachmentsRef.current = attachments;
-  }, [attachments]);
-
-  useEffect(() => {
-    return () => {
-      if (recordingTimerRef.current) {
-        window.clearInterval(recordingTimerRef.current);
-      }
-      cleanupAttachments(attachmentsRef.current);
-    };
-  }, [cleanupAttachments]);
-
-  const addFiles = useCallback(
-    async (incoming: FileList | File[]) => {
-      setErrorCode(null);
-      const incomingArray = Array.from(incoming);
-      if (attachments.length + incomingArray.length > MAX_ATTACHMENTS) {
-        setErrorCode('workspace.errors.tooManyFiles');
-        return;
-      }
-
-      setIsCompressing(true);
-      const nextItems: StagedAttachment[] = [];
-
-      try {
-        for (const rawFile of incomingArray) {
-          const check = isSupportedFile(rawFile);
-          if (!check.valid) {
-            setErrorCode(
-              check.reason === 'size'
-                ? 'workspace.errors.fileTooLarge'
-                : 'workspace.errors.invalidType',
-            );
-            continue;
-          }
-
-          const processed = await compressImageIfNeeded(rawFile);
-          const mime = processed.type.toLowerCase();
-          const kind: 'image' | 'audio' | 'document' = mime.startsWith('image/')
-            ? 'image'
-            : mime.startsWith('audio/')
-              ? 'audio'
-              : 'document';
-
-          const previewUrl =
-            kind === 'image' || kind === 'audio' ? URL.createObjectURL(processed) : undefined;
-
-          nextItems.push({
-            id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
-            file: processed,
-            kind,
-            previewUrl,
-          });
-        }
-
-        if (nextItems.length > 0) {
-          setAttachments((prev) => [...prev, ...nextItems]);
-        }
-      } finally {
-        setIsCompressing(false);
-      }
-    },
-    [attachments.length],
-  );
 
   const loadFloodDemo = useCallback(async () => {
     setErrorCode(null);
@@ -171,99 +75,18 @@ export default function AnalyzePage() {
         const demoFile = new File([blob], 'flooded_school_street.jpg', {
           type: blob.type || 'image/jpeg',
         });
-        const previewUrl = URL.createObjectURL(demoFile);
-        setAttachments((prev) => {
-          cleanupAttachments(prev);
-          return [
-            {
-              id: `demo-${Date.now()}`,
-              file: demoFile,
-              kind: 'image',
-              previewUrl,
-            },
-          ];
-        });
+        replaceAttachments(demoFile, 'image');
       }
     } catch {
       // Demo text remains loaded even if image fetch is blocked
     }
-  }, [cleanupAttachments, t]);
+  }, [replaceAttachments, t]);
 
   useEffect(() => {
     if (searchParams.get('demo') === 'flood') {
       void loadFloodDemo();
     }
   }, [searchParams, loadFloodDemo]);
-
-  const removeAttachment = (id: string) => {
-    setAttachments((prev) => {
-      const target = prev.find((p) => p.id === id);
-      if (target?.previewUrl) URL.revokeObjectURL(target.previewUrl);
-      return prev.filter((p) => p.id !== id);
-    });
-  };
-
-  const startAudioRecording = async () => {
-    setErrorCode(null);
-    if (!navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === 'undefined') {
-      setErrorCode('workspace.microphoneError');
-      return;
-    }
-
-    try {
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-      const preferredMime = MediaRecorder.isTypeSupported('audio/webm')
-        ? 'audio/webm'
-        : MediaRecorder.isTypeSupported('audio/ogg')
-          ? 'audio/ogg'
-          : '';
-      const recorder = preferredMime
-        ? new MediaRecorder(stream, { mimeType: preferredMime })
-        : new MediaRecorder(stream);
-
-      audioChunksRef.current = [];
-      recorder.ondataavailable = (ev) => {
-        if (ev.data && ev.data.size > 0) {
-          audioChunksRef.current.push(ev.data);
-        }
-      };
-
-      recorder.onstop = () => {
-        stream.getTracks().forEach((tr) => tr.stop());
-        if (recordingTimerRef.current) {
-          window.clearInterval(recordingTimerRef.current);
-          recordingTimerRef.current = null;
-        }
-        const mimeType = recorder.mimeType || 'audio/webm';
-        const blob = new Blob(audioChunksRef.current, { type: mimeType });
-        if (blob.size > 0) {
-          const ext = getExtensionForAudioMime(mimeType);
-          const audioFile = new File([blob], `voice-note-${Date.now()}${ext}`, {
-            type: mimeType.split(';')[0],
-          });
-          void addFiles([audioFile]);
-        }
-        setIsRecording(false);
-        setRecordingSeconds(0);
-      };
-
-      mediaRecorderRef.current = recorder;
-      recorder.start();
-      setIsRecording(true);
-      setRecordingSeconds(0);
-      recordingTimerRef.current = window.setInterval(() => {
-        setRecordingSeconds((s) => s + 1);
-      }, 1000);
-    } catch {
-      setErrorCode('workspace.microphoneError');
-    }
-  };
-
-  const stopAudioRecording = () => {
-    if (mediaRecorderRef.current && mediaRecorderRef.current.state !== 'inactive') {
-      mediaRecorderRef.current.stop();
-    }
-  };
 
   const handleSubmit = async (e?: React.FormEvent) => {
     if (e) e.preventDefault();
@@ -337,8 +160,7 @@ export default function AnalyzePage() {
   };
 
   const handleReset = () => {
-    cleanupAttachments(attachments);
-    setAttachments([]);
+    clearAttachments();
     setDescription('');
     setReportedLocation('');
     setResult(null);
@@ -439,7 +261,7 @@ export default function AnalyzePage() {
               <select
                 id="analysis-output-lang"
                 value={outputLanguage}
-                onChange={(e) => setOutputLanguage(e.target.value as LanguageCode)}
+                onChange={(e) => setOutputLanguage(getSupportedLanguage(e.target.value))}
                 className="mt-2 w-full h-10 px-3 text-sm bg-[#FAF6F0] text-[#241B17] border border-[#CBB8A0] rounded-[2px] focus:border-[#4F3D35]"
               >
                 {SUPPORTED_LANGUAGES.map((lang) => (
@@ -452,158 +274,17 @@ export default function AnalyzePage() {
           </div>
 
           {/* Multimodal Upload & Audio Recorder */}
-          <div className="space-y-3">
-            <div className="text-xs font-semibold uppercase tracking-wider text-[#241B17]">
-              {t('analyze:workspace.attachmentsTitle')}
-            </div>
-
-            <div
-              onDragOver={(e) => {
-                e.preventDefault();
-                setIsDragging(true);
-              }}
-              onDragLeave={() => setIsDragging(false)}
-              onDrop={(e) => {
-                e.preventDefault();
-                setIsDragging(false);
-                if (e.dataTransfer.files?.length) {
-                  void addFiles(e.dataTransfer.files);
-                }
-              }}
-              className={`border border-dashed rounded-[2px] p-6 transition-colors ${
-                isDragging
-                  ? 'border-[#4F3D35] bg-[#F6D579]/35'
-                  : 'border-[#9D8108] bg-[#F3ECE2]'
-              }`}
-            >
-              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-                <div className="flex items-start gap-3">
-                  <Upload className="w-5 h-5 text-[#4F3D35] shrink-0 mt-0.5" aria-hidden="true" />
-                  <div>
-                    <p className="text-sm font-medium text-[#241B17]">
-                      {t('analyze:workspace.dropzoneHint')}
-                    </p>
-                    <p className="mt-0.5 text-xs text-[#4F3D35]">{t('analyze:workspace.dropzoneLimits')}</p>
-                  </div>
-                </div>
-
-                <div className="flex flex-wrap items-center gap-2.5">
-                  <input
-                    ref={fileInputRef}
-                    type="file"
-                    multiple
-                    accept=".jpg,.jpeg,.png,.webp,.gif,.wav,.mp3,.ogg,.webm,.m4a,.aac,.flac,.pdf,.txt,.csv,.md"
-                    onChange={(e) => {
-                      if (e.target.files?.length) {
-                        void addFiles(e.target.files);
-                        e.target.value = '';
-                      }
-                    }}
-                    className="sr-only"
-                    aria-label={t('analyze:workspace.browseFiles')}
-                  />
-
-                  <button
-                    type="button"
-                    onClick={() => fileInputRef.current?.click()}
-                    disabled={isBusy}
-                    className="inline-flex items-center gap-1.5 h-9 px-3.5 text-xs font-semibold bg-[#FAF6F0] text-[#241B17] border border-[#4F3D35] rounded-[2px] hover:bg-[#F6D579] transition-colors whitespace-nowrap"
-                  >
-                    <Paperclip className="w-3.5 h-3.5" aria-hidden="true" />
-                    <span>{t('analyze:workspace.browseFiles')}</span>
-                  </button>
-
-                  {!isRecording ? (
-                    <button
-                      type="button"
-                      onClick={() => void startAudioRecording()}
-                      disabled={isBusy}
-                      className="inline-flex items-center gap-1.5 h-9 px-3.5 text-xs font-semibold bg-[#FAF6F0] text-[#241B17] border border-[#4F3D35] rounded-[2px] hover:bg-[#F6D579] transition-colors whitespace-nowrap"
-                    >
-                      <Mic className="w-3.5 h-3.5" aria-hidden="true" />
-                      <span>{t('analyze:workspace.recordAudio')}</span>
-                    </button>
-                  ) : (
-                    <button
-                      type="button"
-                      onClick={stopAudioRecording}
-                      className="inline-flex items-center gap-1.5 h-9 px-3.5 text-xs font-semibold bg-[#7F1D1D] text-[#FAF6F0] border border-[#7F1D1D] rounded-[2px] whitespace-nowrap"
-                    >
-                      <Square className="w-3.5 h-3.5" aria-hidden="true" />
-                      <span>
-                        {t('analyze:workspace.stopRecording')} ({numberFmt.format(recordingSeconds)}s)
-                      </span>
-                    </button>
-                  )}
-                </div>
-              </div>
-
-              {isRecording && (
-                <div role="status" className="mt-3 text-xs font-medium text-[#7F1D1D]">
-                  {t('analyze:workspace.recordingInProgress')}:{' '}
-                  <span className="font-mono tabular-nums">{numberFmt.format(recordingSeconds)}s</span>
-                </div>
-              )}
-
-              {isCompressing && (
-                <div role="status" className="mt-3 text-xs font-medium text-[#4F3D35]">
-                  {t('analyze:workspace.compressingImage')}
-                </div>
-              )}
-            </div>
-
-            {/* Staged Attachment Previews */}
-            {attachments.length > 0 && (
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 pt-2">
-                {attachments.map((att) => (
-                  <div
-                    key={att.id}
-                    className="border border-[#CBB8A0] bg-[#FAF6F0] rounded-[2px] p-3 flex flex-col justify-between gap-2.5"
-                  >
-                    <div className="flex items-start justify-between gap-2">
-                      <div className="min-w-0">
-                        <div className="text-xs font-semibold text-[#241B17] truncate">
-                          {att.file.name}
-                        </div>
-                        <div className="text-[11px] font-mono text-[#4F3D35] tabular-nums">
-                          {t(`analyze:workspace.attachmentKind.${att.kind}`)} · {formatBytes(att.file.size)}
-                        </div>
-                      </div>
-
-                      <button
-                        type="button"
-                        aria-label={`${t('analyze:workspace.removeAttachment')}: ${att.file.name}`}
-                        onClick={() => removeAttachment(att.id)}
-                        disabled={isBusy}
-                        className="p-1.5 text-[#4F3D35] hover:text-[#7F1D1D] border border-transparent hover:border-[#CBB8A0] rounded-[2px]"
-                      >
-                        <Trash2 className="w-4 h-4" aria-hidden="true" />
-                      </button>
-                    </div>
-
-                    {att.kind === 'image' && att.previewUrl && (
-                      <img
-                        src={att.previewUrl}
-                        alt={t('analyze:workspace.imagePreviewAlt', { name: att.file.name })}
-                        className="w-full h-36 object-cover border border-[#CBB8A0]"
-                      />
-                    )}
-
-                    {att.kind === 'audio' && att.previewUrl && (
-                      <audio controls src={att.previewUrl} className="w-full h-9" />
-                    )}
-
-                    {att.kind === 'document' && (
-                      <div className="h-16 bg-[#F3ECE2] border border-[#CBB8A0] flex items-center justify-center gap-2 text-xs text-[#4F3D35]">
-                        <FileText className="w-4 h-4" aria-hidden="true" />
-                        <span>{att.file.type || t('analyze:workspace.documentLabel')}</span>
-                      </div>
-                    )}
-                  </div>
-                ))}
-              </div>
-            )}
-          </div>
+          <AttachmentDropzone
+            attachments={attachments}
+            isBusy={isBusy}
+            isCompressing={isCompressing}
+            isRecording={isRecording}
+            recordingSeconds={recordingSeconds}
+            onAddFiles={addFiles}
+            onRemoveAttachment={removeAttachment}
+            onStartRecording={startAudioRecording}
+            onStopRecording={stopAudioRecording}
+          />
         </div>
 
         {/* Progress / Error / Action Bar */}

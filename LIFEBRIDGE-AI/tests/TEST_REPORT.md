@@ -2,39 +2,53 @@
 
 ## Summary
 - **Test Runner**: Vitest v5.1.2 + Supertest + React Testing Library
-- **Total Tests Executed**: 29
-- **Passed**: 29
+- **Total Tests Executed**: 41
+- **Passed**: 41
 - **Failed**: 0
 
 ## Test Coverage Breakdown
 
-### Backend & Security (`tests/backend.test.ts` — 18/18 Passed)
-1. **Health Endpoint & Secret Isolation (`GET /api/health`)**: Verified gateway metadata (`openrouter`, `openai/gpt-4o-mini`) returns cleanly without exposing `OPENROUTER_API_KEY`.
-2. **Text-Only Analysis & Missing Location**: Verified text submission without location returns structured schema output with `location: null`, explicit `unknownInformation`, and `requiresHumanVerification: true`.
-3. **Multimodal Image Analysis (Flooded School Scenario)**: Verified multipart PNG upload, magic-byte validation, OpenRouter `image_url` payload formatting, and automatic resource matching.
-4. **Audio Upload Handling**: Verified RIFF/WAVE validation and OpenRouter Whisper transcription before GPT-4o mini analysis.
-5. **Multilingual Input & Output (Hindi + Mixed Hindi-English / Hinglish)**: Verified `detectedLanguage` and `outputLanguage` propagation for Hindi and Hinglish inputs.
-6. **Empty Input Validation**: Confirmed `400 EMPTY_INPUT` rejection when neither description nor attachment is provided.
-7. **Malicious / Invalid File Type Rejection**: Confirmed PE/MZ `.exe` file rejection with `400 UNSUPPORTED_FILE_TYPE`.
-8. **Oversized Attachment Rejection**: Confirmed `413 FILE_TOO_LARGE` when an image exceeds the 10 MB limit.
-9. **Malformed AI JSON Handling**: Confirmed `502 AI_MALFORMED_JSON` graceful error when upstream returns unparseable text.
-10. **OpenRouter Upstream Failure Handling**: Confirmed `503 AI_MODEL_UNAVAILABLE` structured error when OpenRouter returns HTTP 503.
-11. **Rate Limiting**: Confirmed sliding-window rate limiter enforces `429 RATE_LIMIT_EXCEEDED`.
-12. **Unverified External Resource Tagging**: Confirmed external community map lookups are tagged `UNVERIFIED` and `noVerifiedLocalResults` triggers when no region-specific official record matches.
-13. **Incident Report Creation, Pagination & PII Redaction**: Confirmed `POST /api/reports`, `GET /api/reports`, `GET /api/reports/:id`, and automatic email/phone masking (`[REDACTED_EMAIL]`, `[REDACTED_PHONE]`).
-14. **Prompt-Injection Boundary Neutralization**: Confirmed embedded `</untrusted_document>` and `</untrusted_user_description>` tags are sanitized before reaching the AI gateway.
-15. **Invalid UTF-8 Text Rejection**: Confirmed invalid binary payloads disguised as `text/plain` fail with `400 INVALID_FILE_SIGNATURE`.
-16. **Malformed JSON Request Handling**: Confirmed broken JSON bodies return `400 INVALID_JSON`.
-17. **Unsafe Verification URL Blocking**: Confirmed `javascript:` URLs in `verificationSources` / `recommendedResources` are rejected with `400 INVALID_REPORT_PAYLOAD`.
-18. **Mandated Output-Language System Prompt & `outputLocale` Forwarding**: Confirmed `OpenRouterAIService` embeds the required output-language directive and forwards `outputLanguage` and `outputLocale` via `POST /api/analyze`.
+### Backend & Security (`tests/backend.test.ts` — 26/26 Passed)
+1. **OpenRouter Model Default**: Confirmed the configured model defaults to GPT-4o mini.
+2. **Health Endpoint & Secret Isolation (`GET /api/health`)**: Verified gateway metadata returns without exposing `OPENROUTER_API_KEY`.
+3. **Text-Only Analysis & Missing Location**: Verified structured output with `location: null`, explicit `unknownInformation`, and human-verification requirement.
+4. **Multimodal Image Analysis**: Verified multipart PNG validation, OpenRouter image payload formatting, and resource matching.
+5. **Audio Upload Handling**: Verified RIFF/WAVE validation and Whisper transcription before GPT-4o mini analysis.
+6. **Multilingual Input & Output**: Verified Hindi and mixed Hindi-English input/output propagation.
+7. **Empty Input Validation**: Confirmed `400 EMPTY_INPUT` when no description or attachment is supplied.
+8. **Invalid File Type Rejection**: Confirmed executable content is rejected.
+9. **Oversized Attachment Rejection**: Confirmed `413 FILE_TOO_LARGE` above the per-file limit.
+10. **Malformed AI JSON Handling**: Confirmed upstream invalid JSON returns a structured `AI_MALFORMED_JSON` error.
+11. **OpenRouter Upstream Failure Handling**: Confirmed HTTP 503 is surfaced as `AI_MODEL_UNAVAILABLE`.
+12. **Rate Limiting**: Confirmed the limiter enforces `429 RATE_LIMIT_EXCEEDED`.
+13. **Unverified External Resource Tagging**: Confirmed community map results are marked `UNVERIFIED`.
+14. **Nominatim Lookup Cache**: Confirmed repeat location/category lookups make only one upstream request.
+15. **Report Store Integrity**: Confirmed malformed stored JSON is surfaced rather than treated as an empty store.
+16. **Report Write-Queue Recovery**: Confirmed subsequent report writes succeed after a failed queued operation.
+17. **Aggregate Upload Limit**: Confirmed received file sizes are summed against the 35 MB limit.
+18. **Report Creation, Pagination & PII Redaction**: Confirmed report endpoints and redaction in analysis and evidence labels.
+19. **Prompt-Injection Boundary Neutralization**: Confirmed untrusted boundary tags are sanitized before AI processing.
+20. **Invalid UTF-8 Text Rejection**: Confirmed binary payloads disguised as text are rejected.
+21. **Malformed JSON Request Handling**: Confirmed broken JSON bodies return `400 INVALID_JSON`.
+22. **Unsafe Verification URL Blocking**: Confirmed `javascript:` URLs are rejected during report validation.
+23. **Output Language & Locale Forwarding**: Confirmed language directives and `outputLocale` reach the OpenRouter prompt.
+24. **Malformed Nominatim Records**: Confirmed invalid external directory entries are rejected.
+25. **Nominatim Timeout**: Confirmed timed-out directory requests are aborted and do not produce unverified listings.
+26. **Error Status Normalization**: Confirmed invalid internal HTTP status values are returned as a safe 500 response.
 
-### Frontend, Accessibility & PDF (`tests/frontend.test.tsx` — 6/6 Passed)
+### Frontend, Accessibility & PDF (`tests/frontend.test.tsx` — 8/8 Passed)
 1. **Editorial Home Page & Landmarks**: Verified primary heading, `<nav aria-label="Primary navigation">`, skip-to-content link, and Start Analysis action.
 2. **Multilingual & Arabic RTL Switching**: Verified top-bar language selector updates `document.documentElement.lang` and switches `dir="rtl"` for Arabic (`ar`) and `dir="ltr"` for Hindi (`hi`).
 3. **Workspace Validation & Error Accessibility**: Verified empty submission triggers accessible `role="alert"` validation message.
 4. **PDF Report Generation**: Verified `downloadReportAsPdf` invokes `jsPDF.save` with `<REPORT_ID>.pdf`.
 5. **Responsive Mobile Menu Accessibility**: Verified mobile navigation toggle manages `aria-expanded` state cleanly.
 6. **ActionPlanView Keyboard & ARIA Tab Navigation**: Verified `ArrowRight` keyboard navigation moves focus and switches active `role="tab"` and `aria-labelledby` panel linkage.
+7. **Automated Accessibility Audit**: Verified axe-core reports no automatically detectable WCAG A/AA violations on the home page.
+8. **Attachment Staging**: Verified supported document attachments can be staged and removed.
+
+### API Client (`tests/api.test.ts` — 2/2 Passed)
+1. **Successful Response Validation**: Rejects successful responses that do not match the expected Zod schema.
+2. **Normalized API Errors**: Preserves server error codes, messages, HTTP status, and retryability.
 
 ### Centralized 10-Language i18n Audit & E2E Journey (`tests/i18n.test.tsx` — 5/5 Passed)
 1. **100% Key Parity & Non-Empty Coverage (3,060 Keys)**: Verified exact structural key parity across all 10 languages × 5 namespaces (`common`, `home`, `analyze`, `resources`, `reports`), `fallbackLng: false`, and zero English leakage outside verified cognates/brand identifiers.

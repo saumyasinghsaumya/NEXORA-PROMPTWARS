@@ -40,19 +40,30 @@ export class ReportService {
   }
 
   private async ensureStore(): Promise<IncidentReport[]> {
+    let raw: string;
     try {
-      const raw = await fs.readFile(this.filePath, 'utf8');
-      const parsed = JSON.parse(raw);
-      if (!Array.isArray(parsed)) return [];
-      return parsed;
+      raw = await fs.readFile(this.filePath, 'utf8');
     } catch (err: unknown) {
-      if ((err as NodeJS.ErrnoException)?.code === 'ENOENT') {
+      if (err instanceof Error && 'code' in err && err.code === 'ENOENT') {
         await fs.mkdir(path.dirname(this.filePath), { recursive: true });
         await fs.writeFile(this.filePath, '[]', 'utf8');
         return [];
       }
-      return [];
+      throw err;
     }
+
+    let parsed: unknown;
+    try {
+      parsed = JSON.parse(raw);
+    } catch (err) {
+      throw new Error('The report store contains invalid JSON.', { cause: err });
+    }
+
+    const validated = IncidentReportSchema.array().safeParse(parsed);
+    if (!validated.success) {
+      throw new Error('The report store contains invalid report data.', { cause: validated.error });
+    }
+    return validated.data;
   }
 
   private async writeStore(reports: IncidentReport[]): Promise<void> {
@@ -106,7 +117,10 @@ export class ReportService {
         : analysis.location?.text
           ? sanitizeText(analysis.location.text)
           : null,
-      evidenceSummary,
+      evidenceSummary: evidenceSummary.map((item) => ({
+        ...item,
+        label: sanitizeText(item.label),
+      })),
       analysis: sanitizedAnalysis,
       recommendedResources,
       verificationSources,
@@ -115,7 +129,7 @@ export class ReportService {
         'PRELIMINARY AI-ASSISTED INTELLIGENCE REPORT: Urgency estimates, classifications, and recommendations require verification by qualified human responders and official emergency authorities before operational dispatch.',
     });
 
-    this.writeQueue = this.writeQueue.then(async () => {
+    const writeOperation = this.writeQueue.catch(() => undefined).then(async () => {
       const existing = await this.ensureStore();
       existing.unshift(report);
       // Retain most recent 500 reports
@@ -123,7 +137,8 @@ export class ReportService {
       await this.writeStore(bounded);
     });
 
-    await this.writeQueue;
+    this.writeQueue = writeOperation;
+    await writeOperation;
     return report;
   }
 

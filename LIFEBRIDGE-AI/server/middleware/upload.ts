@@ -1,10 +1,22 @@
 import multer from 'multer';
+import { randomUUID } from 'crypto';
 import fs from 'fs';
 import os from 'os';
 import path from 'path';
 import type { ServerConfig } from '../config.ts';
 
 export const MAX_TOTAL_UPLOAD_BYTES = 35 * 1024 * 1024;
+
+export function exceedsTotalUploadLimit(
+  files: readonly Pick<Express.Multer.File, 'size'>[],
+): boolean {
+  let totalBytes = 0;
+  for (const file of files) {
+    totalBytes += file.size;
+    if (totalBytes > MAX_TOTAL_UPLOAD_BYTES) return true;
+  }
+  return false;
+}
 
 export function createUploadMiddleware(config: ServerConfig) {
   const maxFileBytes = Math.max(config.maxImageDocBytes, config.maxAudioBytes);
@@ -14,9 +26,8 @@ export function createUploadMiddleware(config: ServerConfig) {
   return multer({
     storage: multer.diskStorage({
       destination: uploadDirectory,
-      filename: (_req, file, callback) => {
-        const uniqueName = `${process.pid}-${Date.now()}-${Math.random().toString(36).slice(2)}-${file.originalname}`;
-        callback(null, uniqueName);
+      filename: (_req, _file, callback) => {
+        callback(null, randomUUID());
       },
     }),
     limits: {

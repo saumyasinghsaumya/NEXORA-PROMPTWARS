@@ -108,6 +108,24 @@ describe('LIFEBRIDGE AI Frontend, Multilingual, Accessibility & PDF Tests', () =
     expect(alert).toHaveTextContent(/Enter a description or attach at least one valid/i);
   });
 
+  it('stages and removes a supported document attachment', async () => {
+    const user = userEvent.setup();
+    render(
+      <MemoryRouter initialEntries={['/analyze']}>
+        <AppRoutes />
+      </MemoryRouter>,
+    );
+
+    const fileInput = await screen.findByLabelText(/Choose Files/i);
+    await user.upload(fileInput, new File(['incident details'], 'incident.txt', { type: 'text/plain' }));
+
+    expect(await screen.findByText('incident.txt')).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: /Remove attachment: incident\.txt/i }));
+    await waitFor(() => {
+      expect(screen.queryByText('incident.txt')).not.toBeInTheDocument();
+    });
+  });
+
   it('generates and downloads a structured PDF report via jsPDF', () => {
     const sampleReport: IncidentReport = {
       id: 'LB-20261212-TEST01',

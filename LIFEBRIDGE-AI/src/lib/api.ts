@@ -1,3 +1,4 @@
+import { z } from 'zod';
 import type {
   EmergencyAnalysis,
   EvidenceSummary,
@@ -5,6 +6,13 @@ import type {
   LanguageCode,
   ResourceItem,
   ServiceCategory,
+} from '../../shared/schemas';
+import {
+  EmergencyAnalysisSchema,
+  EvidenceSummarySchema,
+  IncidentReportSchema,
+  ResourceItemSchema,
+  ServiceCategorySchema,
 } from '../../shared/schemas';
 
 export interface ResourceSearchResponse {
@@ -30,6 +38,31 @@ export interface PaginatedReportsResponse {
   totalPages: number;
 }
 
+const ResourceSearchResponseSchema = z.object({
+  queryLocation: z.string(),
+  queryCategory: ServiceCategorySchema.or(z.literal('all')),
+  verifiedResources: z.array(ResourceItemSchema),
+  unverifiedDirectoryResources: z.array(ResourceItemSchema),
+  noVerifiedLocalResults: z.boolean(),
+  notice: z.string(),
+});
+
+const AnalyzeResponseSchema = z.object({
+  analysis: EmergencyAnalysisSchema,
+  evidenceSummary: z.array(EvidenceSummarySchema),
+  resourceDiscovery: ResourceSearchResponseSchema,
+});
+
+const PaginatedReportsResponseSchema = z.object({
+  items: z.array(IncidentReportSchema),
+  page: z.number(),
+  limit: z.number(),
+  total: z.number(),
+  totalPages: z.number(),
+});
+
+const ReportEnvelopeSchema = z.object({ report: IncidentReportSchema });
+
 export class ApiClientError extends Error {
   status: number;
   code: string;
@@ -42,6 +75,60 @@ export class ApiClientError extends Error {
     this.code = code;
     this.retryable = retryable;
   }
+}
+
+function getApiError(payload: unknown, status: number, fallbackMessage: string): ApiClientError {
+  const error =
+    typeof payload === 'object' &&
+    payload !== null &&
+    'error' in payload &&
+    typeof payload.error === 'object' &&
+    payload.error !== null
+      ? payload.error
+      : null;
+  const message =
+    error && 'message' in error && typeof error.message === 'string'
+      ? error.message
+      : fallbackMessage;
+  const code = error && 'code' in error && typeof error.code === 'string' ? error.code : 'API_ERROR';
+  const retryable = error && 'retryable' in error && typeof error.retryable === 'boolean'
+    ? error.retryable
+    : false;
+  return new ApiClientError(message, status, code, retryable);
+}
+
+function parseSuccessfulPayload<T>(
+  payload: unknown,
+  status: number,
+  schema: z.ZodType<T>,
+  fallbackMessage: string,
+): T {
+  if (status < 200 || status >= 300) {
+    throw getApiError(payload, status, fallbackMessage);
+  }
+  const parsed = schema.safeParse(payload);
+  if (!parsed.success) {
+    throw new ApiClientError('Invalid server response.', 502, 'INVALID_SERVER_RESPONSE');
+  }
+  return parsed.data;
+}
+
+async function parseResponse<T>(
+  response: Response,
+  schema: z.ZodType<T>,
+  fallbackMessage: string,
+): Promise<T> {
+  let payload: unknown;
+  try {
+    payload = await response.json();
+  } catch {
+    throw new ApiClientError(
+      'Invalid server response.',
+      response.status || 502,
+      'INVALID_SERVER_RESPONSE',
+    );
+  }
+  return parseSuccessfulPayload(payload, response.status, schema, fallbackMessage);
 }
 
 export function analyzeIncidentWithProgress(params: {
@@ -81,23 +168,35 @@ export function analyzeIncidentWithProgress(params: {
     };
 
     xhr.onload = () => {
+      let payload: unknown;
       try {
-        const json = JSON.parse(xhr.responseText || '{}');
-        if (xhr.status >= 200 && xhr.status < 300) {
-          resolve(json as AnalyzeResponse);
-        } else {
-          const errObj = json?.error || {};
-          reject(
-            new ApiClientError(
-              errObj.message || `Request failed with HTTP ${xhr.status}`,
-              xhr.status,
-              errObj.code || 'API_ERROR',
-              Boolean(errObj.retryable),
-            ),
-          );
-        }
+        payload = JSON.parse(xhr.responseText || '{}');
       } catch {
-        reject(new ApiClientError('Invalid server response.', xhr.status || 500));
+        reject(
+          new ApiClientError(
+            'Invalid server response.',
+            xhr.status || 502,
+            'INVALID_SERVER_RESPONSE',
+          ),
+        );
+        return;
+      }
+
+      try {
+        resolve(
+          parseSuccessfulPayload(
+            payload,
+            xhr.status,
+            AnalyzeResponseSchema,
+            `Request failed with HTTP ${xhr.status}`,
+          ),
+        );
+      } catch (error) {
+        reject(
+          error instanceof ApiClientError
+            ? error
+            : new ApiClientError('Invalid server response.', 502, 'INVALID_SERVER_RESPONSE'),
+        );
       }
     };
 
@@ -123,15 +222,7 @@ export async function searchEmergencyResources(params: {
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(params),
   });
-  const data = await response.json();
-  if (!response.ok) {
-    throw new ApiClientError(
-      data?.error?.message || 'Failed to search emergency resources.',
-      response.status,
-      data?.error?.code,
-    );
-  }
-  return data as ResourceSearchResponse;
+  return parseResponse(response, ResourceSearchResponseSchema, 'Failed to search emergency resources.');
 }
 
 export async function createIncidentReport(params: {
@@ -146,39 +237,19 @@ export async function createIncidentReport(params: {
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(params),
   });
-  const data = await response.json();
-  if (!response.ok) {
-    throw new ApiClientError(
-      data?.error?.message || 'Failed to save incident report.',
-      response.status,
-      data?.error?.code,
-    );
-  }
-  return data.report as IncidentReport;
+  return parseResponse(response, ReportEnvelopeSchema, 'Failed to save incident report.').then(
+    ({ report }) => report,
+  );
 }
 
 export async function listIncidentReports(page = 1, limit = 10): Promise<PaginatedReportsResponse> {
   const response = await fetch(`/api/reports?page=${page}&limit=${limit}`);
-  const data = await response.json();
-  if (!response.ok) {
-    throw new ApiClientError(
-      data?.error?.message || 'Failed to load incident reports.',
-      response.status,
-      data?.error?.code,
-    );
-  }
-  return data as PaginatedReportsResponse;
+  return parseResponse(response, PaginatedReportsResponseSchema, 'Failed to load incident reports.');
 }
 
 export async function getIncidentReport(id: string): Promise<IncidentReport> {
   const response = await fetch(`/api/reports/${encodeURIComponent(id)}`);
-  const data = await response.json();
-  if (!response.ok) {
-    throw new ApiClientError(
-      data?.error?.message || 'Incident report not found.',
-      response.status,
-      data?.error?.code,
-    );
-  }
-  return data.report as IncidentReport;
+  return parseResponse(response, ReportEnvelopeSchema, 'Incident report not found.').then(
+    ({ report }) => report,
+  );
 }
