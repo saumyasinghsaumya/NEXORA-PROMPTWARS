@@ -1,0 +1,127 @@
+{
+  "kicker": "MULTIMODAL EMERGENCY INTELLIGENCE",
+  "headline": "Structured clarity when critical information arrives fragmented.",
+  "subheadline": "SAHAY transforms unstructured field photos, voice notes, screenshots, and multilingual messages into verified triage analyses, prioritized action plans, official resource matches, and shareable incident reports.",
+  "primaryCta": "Start Analysis",
+  "secondaryCta": "Try Flood Scenario",
+  "heroCaption": "Fig. 1 — Incident coordination desk translating unstructured reports into verified operational clarity.",
+  "heroFallbackTitle": "SAHAY Emergency Coordination",
+  "metrics": {
+    "inputsLabel": "Supported Inputs",
+    "inputsValue": "Text, Photo, Audio, PDF",
+    "languagesLabel": "Interface & Output Languages",
+    "languagesValue": "10 Languages + RTL",
+    "verificationLabel": "Resource Policy",
+    "verificationValue": "Zero Fabricated Contacts",
+    "preliminaryLabel": "Assessment Boundary",
+    "preliminaryValue": "Human Review Required"
+  },
+  "inputsSection": {
+    "kicker": "01. INPUT MODALITIES",
+    "title": "Capture incidents in whatever format reaches you first.",
+    "description": "Emergencies rarely arrive as clean forms. Combine written notes, street photography, live microphone recordings, and chat screenshots in one submission.",
+    "items": [
+      {
+        "title": "Multilingual Text & Hinglish",
+        "body": "Automatic language detection across English, Hindi, mixed Hindi-English, Bengali, Arabic, Spanish, and more without losing local names or numbers."
+      },
+      {
+        "title": "Scene Photography & Screenshots",
+        "body": "Client-side compression optimizes street, road, or shelter photos for low-bandwidth connections before multimodal inspection."
+      },
+      {
+        "title": "Voice Recordings & Live Audio",
+        "body": "Record directly in the browser or upload field voice memos. Visual cues and spoken details are clearly separated in the report."
+      },
+      {
+        "title": "Incident Logs & PDF Documents",
+        "body": "Attach local bulletins or text reports. Embedded text is treated strictly as untrusted data with prompt-injection boundaries."
+      }
+    ]
+  },
+  "workflowSection": {
+    "kicker": "02. HOW SAHAY WORKS",
+    "title": "Four disciplined stages from raw evidence to coordinated response.",
+    "steps": [
+      {
+        "num": "01",
+        "title": "Ingest & Validate",
+        "body": "Attachments undergo MIME, extension, size, and binary signature verification on the server before processing."
+      },
+      {
+        "num": "02",
+        "title": "Separate Fact from Inference",
+        "body": "Gemini 3.8 Flash via OpenRouter isolates user-supplied facts, media observations, AI interpretations, and missing unknowns."
+      },
+      {
+        "num": "03",
+        "title": "Prioritize Safe Actions",
+        "body": "Generates immediate priorities, next steps, coordination needs, and safety precautions tailored to the urgency tier."
+      },
+      {
+        "num": "04",
+        "title": "Match Verified Agencies & Report",
+        "body": "Links statutory government emergency lines, flags any unverified community directories, and produces a printable PDF report."
+      }
+    ]
+  },
+  "categoriesSection": {
+    "kicker": "03. INCIDENT COVERAGE",
+    "title": "Built for high-stakes civic and humanitarian emergencies.",
+    "categories": [
+      "Road Accidents & Traffic Trauma",
+      "Floods & Natural Disasters",
+      "Medical Emergencies",
+      "Missing Persons",
+      "Food & Water Shortages",
+      "Public Safety Threats",
+      "Shelter & Evacuation Needs",
+      "Community-Level Emergencies"
+    ]
+  },
+  "resourcesPreview": {
+    "kicker": "04. VERIFIED RESOURCE DISCOVERY",
+    "title": "Strict separation between official dispatch and unverified directories.",
+    "body": "SAHAY never invents phone numbers, NGO names, or hospital availability. Every verified listing links to an audited government or humanitarian source, while unverified map lookups are explicitly labeled as unverified.",
+    "cta": "Search Verified Resources"
+  },
+  "trustSection": {
+    "kicker": "05. TRUST, PRIVACY & SAFETY",
+    "title": "Preliminary decision support with transparent uncertainty.",
+    "points": [
+      {
+        "title": "Human Verification Mandatory",
+        "body": "AI-estimated urgency and confidence scores indicate model uncertainty—never an official emergency dispatch assessment."
+      },
+      {
+        "title": "Privacy-Aware Public Reports",
+        "body": "Phone numbers and email addresses are automatically redacted when generating shareable incident report links."
+      },
+      {
+        "title": "Server-Side Security",
+        "body": "API credentials never leave the server. Uploaded files and text are isolated from system instructions."
+      }
+    ]
+  },
+  "about": {
+    "kicker": "ARCHITECTURE, SECURITY & TRANSPARENCY",
+    "title": "Built for Accountability Under Pressure",
+    "subtitle": "SAHAY is designed as preliminary emergency decision-support infrastructure—never a replacement for official emergency responders.",
+    "imageAlt": "Organized emergency supply staging inside a civic shelter facility",
+    "imageFallbackTitle": "SAHAY Civic Coordination Standards",
+    "sections": [
+      {
+        "title": "AI Gateway & Epistemic Boundaries",
+        "body": "All analyses execute server-side through OpenRouter using Google Gemini 3.8 Flash with strict JSON schema validation. The system separates user-reported facts, visual/audio media observations, AI interpretations, and missing unknowns so responders never mistake assumptions for verified truth."
+      },
+      {
+        "title": "Zero-Fabrication Resource Policy",
+        "body": "Emergency phone numbers and agency links in the verified section are drawn strictly from audited statutory government and primary humanitarian registries. If local directory entries are fetched from OpenStreetMap, they are explicitly tagged UNVERIFIED."
+      },
+      {
+        "title": "Security & Privacy Safeguards",
+        "body": "API keys never leave the server. Uploaded files are checked against MIME allowlists, extension matching, size caps, and binary headers. Untrusted document text is isolated against prompt injection, and shared reports redact personal emails and long phone numbers."
+      }
+    ]
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "kicker": "DÉCOUVERTE DE RESSOURCES",
+  "title": "Services d'Urgence Vérifiés et Annuaires",
+  "subtitle": "Recherchez les numéros officiels d'urgence gouvernementaux et agences de gestion des catastrophes par lieu. Les cartes communautaires externes sont séparées et marquées non vérifiées.",
+  "locationPlaceholder": "Saisissez ville, région ou pays (ex. Paris, France ou Londres)",
+  "categoryLabel": "Catégorie de Service",
+  "includeUnverifiedLabel": "Inclure la recherche locale non vérifiée OpenStreetMap",
+  "searchBtn": "Rechercher des Ressources",
+  "searching": "Recherche dans les registres vérifiés...",
+  "searchFailed": "Impossible de terminer la recherche de ressources d'urgence.",
+  "verifiedHeading": "Sources Officielles Vérifiées",
+  "unverifiedHeading": "Annuaire Communautaire Externe Non Vérifié",
+  "noVerifiedTitle": "Aucun enregistrement local vérifié spécifique n'a correspondu exactement à cette requête",
+  "noVerifiedNotice": "Aucun service local gouvernemental vérifié spécifique à ce lieu exact n'a été trouvé dans notre registre audité. Les annuaires nationaux ou mondiaux sont affichés lorsque disponibles ; les entrées cartographiques externes sont strictement non vérifiées.",
+  "verifiedNotice": "Les entrées vérifiées proviennent exclusivement de portails officiels gouvernementaux et humanitaires audités. Les entrées d'annuaires externes sont explicitement signalées non vérifiées.",
+  "noResults": "Aucune ressource vérifiée ne correspond à votre filtre. Essayez un nom de pays ou de région plus large.",
+  "verificationBadge": {
+    "VERIFIED_OFFICIAL": "SOURCE OFFICIELLE VÉRIFIÉE",
+    "UNVERIFIED": "NON VÉRIFIÉ — CONFIRMER DIRECTEMENT"
+  },
+  "statusNotes": {
+    "VERIFIED_OFFICIAL": "Portail officiel gouvernemental ou humanitaire principal audité.",
+    "UNVERIFIED": "Entrée cartographique communautaire non vérifiée. Confirmez la disponibilité et les numéros directement."
+  },
+  "fields": {
+    "category": "Catégorie",
+    "location": "Couverture / Lieu",
+    "emergencyNumber": "Numéro d'Urgence",
+    "phone": "Téléphone",
+    "address": "Adresse",
+    "source": "Source",
+    "lastChecked": "Dernière Vérification",
+    "visitOfficial": "Portail Officiel",
+    "unavailable": "Non vérifié"
+  },
+  "categories": {
+    "all": "Toutes les Catégories",
+    "government_emergency": "Centres Officiels d'Urgence",
+    "ambulance": "Ambulance et SAMU",
+    "fire_rescue": "Pompiers et Secours",
+    "police": "Police",
+    "hospital": "Hôpitaux",
+    "disaster_response": "Gestion des Catastrophes",
+    "verified_ngo": "ONG Vérifiées",
+    "shelter": "Centres d'Hébergement",
+    "food_distribution": "Distribution Alimentaire",
+    "local_support": "Soutien Local"
+  }
+}

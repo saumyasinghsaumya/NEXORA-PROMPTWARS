@@ -1,0 +1,49 @@
+{
+  "kicker": "RESOURCE DISCOVERY",
+  "title": "Verified Emergency Services & Directories",
+  "subtitle": "Search official government emergency numbers and disaster agencies by location. External community map lookups are strictly separated and marked unverified.",
+  "locationPlaceholder": "Enter city, state, or country (e.g., Delhi, India or London)",
+  "categoryLabel": "Service Category",
+  "includeUnverifiedLabel": "Include unverified OpenStreetMap local facility lookup",
+  "searchBtn": "Search Resources",
+  "searching": "Searching verified registries...",
+  "searchFailed": "Unable to complete emergency resource search.",
+  "verifiedHeading": "Verified Official Sources",
+  "unverifiedHeading": "Unverified External Community Directory",
+  "noVerifiedTitle": "No region-specific verified local record matched this exact query",
+  "noVerifiedNotice": "No region-specific verified local government dispatch record matched this exact location in our audited registry. National or global official directories are shown when available; external map entries are strictly unverified.",
+  "verifiedNotice": "Verified entries originate exclusively from audited statutory government and primary humanitarian portals. External directory entries are explicitly labeled unverified.",
+  "noResults": "No verified resources matched your filter. Try a broader country or region name.",
+  "verificationBadge": {
+    "VERIFIED_OFFICIAL": "VERIFIED OFFICIAL SOURCE",
+    "UNVERIFIED": "UNVERIFIED — CONFIRM DIRECTLY"
+  },
+  "statusNotes": {
+    "VERIFIED_OFFICIAL": "Audited official government or primary humanitarian emergency portal.",
+    "UNVERIFIED": "Unverified community map entry. Live availability and phone numbers must be confirmed directly."
+  },
+  "fields": {
+    "category": "Category",
+    "location": "Coverage / Location",
+    "emergencyNumber": "Emergency Number",
+    "phone": "Phone",
+    "address": "Address",
+    "source": "Source",
+    "lastChecked": "Last Checked",
+    "visitOfficial": "Official Portal",
+    "unavailable": "Not verified"
+  },
+  "categories": {
+    "all": "All Categories",
+    "government_emergency": "Government Dispatch",
+    "ambulance": "Ambulance & EMS",
+    "fire_rescue": "Fire & Rescue",
+    "police": "Police",
+    "hospital": "Hospitals",
+    "disaster_response": "Disaster Response",
+    "verified_ngo": "Verified NGOs",
+    "shelter": "Shelters",
+    "food_distribution": "Food Distribution",
+    "local_support": "Local Support"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "kicker": "BUSCA DE RECURSOS",
+  "title": "Serviços de Emergência Verificados e Diretórios",
+  "subtitle": "Pesquise números oficiais governamentais de emergência e órgãos de defesa civil por localização. Consultas em mapas comunitários externos são separadas e marcadas como não verificadas.",
+  "locationPlaceholder": "Digite cidade, estado ou país (ex.: São Paulo, Brasil ou Lisboa)",
+  "categoryLabel": "Categoria de Serviço",
+  "includeUnverifiedLabel": "Incluir busca local não verificada no OpenStreetMap",
+  "searchBtn": "Buscar Recursos",
+  "searching": "Consultando registros verificados...",
+  "searchFailed": "Não foi possível concluir a busca por recursos de emergência.",
+  "verifiedHeading": "Fontes Oficiais Verificadas",
+  "unverifiedHeading": "Diretório Comunitário Externo Não Verificado",
+  "noVerifiedTitle": "Nenhum registro local verificado correspondeu exatamente a esta consulta",
+  "noVerifiedNotice": "Nenhum registro oficial local específico para esta localização exata foi encontrado em nossa base auditada. Diretórios nacionais ou globais são exibidos quando disponíveis; entradas externas de mapas não são verificadas.",
+  "verifiedNotice": "Entradas verificadas originam-se exclusivamente de portais oficiais governamentais e humanitários auditados. Registros de diretórios externos são explicitamente marcados como não verificados.",
+  "noResults": "Nenhum recurso verificado correspondeu ao filtro. Tente um nome de país ou região mais amplo.",
+  "verificationBadge": {
+    "VERIFIED_OFFICIAL": "FONTE OFICIAL VERIFICADA",
+    "UNVERIFIED": "NÃO VERIFICADO — CONFIRMAR DIRETAMENTE"
+  },
+  "statusNotes": {
+    "VERIFIED_OFFICIAL": "Portal oficial governamental ou humanitário principal auditado.",
+    "UNVERIFIED": "Entrada de mapa comunitário não verificada. Confirme disponibilidade e telefones diretamente."
+  },
+  "fields": {
+    "category": "Categoria",
+    "location": "Cobertura / Localização",
+    "emergencyNumber": "Número de Emergência",
+    "phone": "Telefone",
+    "address": "Endereço",
+    "source": "Fonte",
+    "lastChecked": "Última Verificação",
+    "visitOfficial": "Portal Oficial",
+    "unavailable": "Não verificado"
+  },
+  "categories": {
+    "all": "Todas as Categorias",
+    "government_emergency": "Despacho Governamental",
+    "ambulance": "Ambulância e SAMU",
+    "fire_rescue": "Bombeiros e Resgate",
+    "police": "Polícia",
+    "hospital": "Hospitais",
+    "disaster_response": "Resposta a Desastres",
+    "verified_ngo": "ONGs Verificadas",
+    "shelter": "Abrigos",
+    "food_distribution": "Distribuição de Alimentos",
+    "local_support": "Apoio Local"
+  }
+}

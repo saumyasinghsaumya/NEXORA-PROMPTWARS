@@ -1,0 +1,65 @@
+{
+  "brand": {
+    "name": "SAHAY",
+    "tagline": "緊急インテリジェンス・連携支援プラットフォーム"
+  },
+  "common": {
+    "loading": "読み込み中...",
+    "notAvailable": "利用不可"
+  },
+  "nav": {
+    "primaryAriaLabel": "メインナビゲーション",
+    "mobileAriaLabel": "モバイルナビゲーション",
+    "overview": "概要",
+    "analyze": "状況分析",
+    "resources": "支援機関",
+    "reports": "報告書",
+    "about": "信頼と安全性",
+    "startAnalysis": "分析を開始",
+    "languageLabel": "表示言語",
+    "skipToContent": "本文へ移動",
+    "menuToggle": "ナビゲーションメニューの切り替え"
+  },
+  "offline": {
+    "banner": "現在オフラインのようです。リアルタイムの AI 分析および機関検索には接続が必要ですが、読み込み済みのページは引き続き閲覧できます。"
+  },
+  "urgency": {
+    "CRITICAL": {
+      "label": "極めて緊急",
+      "description": "直ちに専門の緊急救助支援を要する差し迫った危険の可能性があります。"
+    },
+    "HIGH": {
+      "label": "高",
+      "description": "迅速な対応が必要な深刻な状況です。"
+    },
+    "MODERATE": {
+      "label": "中",
+      "description": "適時の注意と対応が必要な重要な状況です。"
+    },
+    "LOW": {
+      "label": "低",
+      "description": "差し迫った脅威は確認されていないものの支援が必要な状況です。"
+    }
+  },
+  "categories": {
+    "road_accident": "交通事故",
+    "flood_natural_disaster": "洪水・自然災害",
+    "medical_emergency": "医療緊急事態",
+    "missing_person": "行方不明者",
+    "food_water_shortage": "食料・飲料水不足",
+    "public_safety_threat": "公共の安全への脅威",
+    "shelter_evacuation": "避難・シェルター",
+    "community_emergency": "地域レベルの緊急事態",
+    "other": "その他の緊急事態"
+  },
+  "footer": {
+    "ariaLabel": "フッターナビゲーション",
+    "notice": "SAHAY は AI による一次的な状況整理を提供します。重要な情報は必ずご自身で確認し、差し迫った危険がある場合は地域の公的緊急機関へ直接通報してください。",
+    "links": {
+      "analyze": "状況分析",
+      "resources": "支援機関",
+      "reports": "報告書",
+      "about": "信頼と安全性"
+    }
+  }
+}

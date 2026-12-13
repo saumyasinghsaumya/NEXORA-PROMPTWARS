@@ -1,0 +1,127 @@
+{
+  "kicker": "MULTIMODALE NOTFALLINTELLIGENZ",
+  "headline": "Strukturierte Klarheit, wenn kritische Informationen bruchstückhaft eintreffen.",
+  "subheadline": "SAHAY wandelt unstrukturierte Einsatzfotos, Sprachnachrichten, Screenshots und mehrsprachige Meldungen in geprüfte Lageanalysen, priorisierte Aktionspläne, offizielle Ressourcen und teilbare Berichte um.",
+  "primaryCta": "Analyse starten",
+  "secondaryCta": "Hochwasser-Szenario testen",
+  "heroCaption": "Abb. 1 — Lagekoordinationsstelle zur Umwandlung unstrukturierter Meldungen in überprüfbare Einsatzklarheit.",
+  "heroFallbackTitle": "SAHAY Notfallkoordination",
+  "metrics": {
+    "inputsLabel": "Unterstützte Eingaben",
+    "inputsValue": "Text, Foto, Audio, PDF",
+    "languagesLabel": "Oberflächen- & Ausgabesprachen",
+    "languagesValue": "10 Sprachen + RTL",
+    "verificationLabel": "Ressourcenrichtlinie",
+    "verificationValue": "Keine erfundenen Kontakte",
+    "preliminaryLabel": "Bewertungsgrenze",
+    "preliminaryValue": "Menschliche Prüfung erforderlich"
+  },
+  "inputsSection": {
+    "kicker": "01. EINGABEFORMATE",
+    "title": "Erfassen Sie Vorfälle in dem Format, das Sie zuerst erreicht.",
+    "description": "Notfälle treffen selten in sauberen Formularen ein. Kombinieren Sie schriftliche Notizen, Straßenfotos, Mikrofonaufnahmen und Chat-Screenshots in einer Einreichung.",
+    "items": [
+      {
+        "title": "Mehrsprachiger Text & Mischsprache",
+        "body": "Automatische Spracherkennung für Deutsch, Englisch, Hindi, Bengalisch, Arabisch, Spanisch und weitere Sprachen ohne Verlust lokaler Namen oder Zahlen."
+      },
+      {
+        "title": "Einsatzfotos & Bildschirmaufnahmen",
+        "body": "Clientseitige Komprimierung optimiert Straßen-, Verkehrs- oder Unterkunftsfotos für langsame Verbindungen vor der multimodalen Prüfung."
+      },
+      {
+        "title": "Sprachaufnahmen & Live-Audio",
+        "body": "Direkt im Browser aufnehmen oder Sprachnotizen hochladen. Visuelle Hinweise und gesprochene Details werden im Bericht sauber getrennt."
+      },
+      {
+        "title": "Vorfallprotokolle & PDF-Dokumente",
+        "body": "Fügen Sie lokale Meldungen oder Textberichte hinzu. Eingebetteter Text wird mit Prompt-Injection-Schutz strikt als nicht vertrauenswürdig verarbeitet."
+      }
+    ]
+  },
+  "workflowSection": {
+    "kicker": "02. SO ARBEITET SAHAY",
+    "title": "Vier disziplinierte Phasen vom Rohbeweis zur koordinierten Reaktion.",
+    "steps": [
+      {
+        "num": "01",
+        "title": "Erfassen & Validieren",
+        "body": "Anhänge durchlaufen auf dem Server eine MIME-, Dateiendungs-, Größen- und Binärsignaturprüfung vor jeder Verarbeitung."
+      },
+      {
+        "num": "02",
+        "title": "Fakten von Annahmen trennen",
+        "body": "Gemini 3.8 Flash über OpenRouter trennt gemeldete Fakten, Medienbeobachtungen, KI-Deutungen und offene Wissenslücken."
+      },
+      {
+        "num": "03",
+        "title": "Sichere Maßnahmen priorisieren",
+        "body": "Erstellt Sofortmaßnahmen, nächste Schritte, Koordinationsbedarf und Sicherheitswarnungen passend zur Dringlichkeitsstufe."
+      },
+      {
+        "num": "04",
+        "title": "Behörden verknüpfen & berichten",
+        "body": "Verbindet mit gesetzlichen Notrufnummern, markiert ungeprüfte Verzeichnisse deutlich und erzeugt druckfähige PDF-Berichte."
+      }
+    ]
+  },
+  "categoriesSection": {
+    "kicker": "03. EINSATZSPEKTRUM",
+    "title": "Entwickelt für kritische zivile und humanitäre Notlagen.",
+    "categories": [
+      "Verkehrsunfälle & Verletzungen",
+      "Hochwasser & Naturkatastrophen",
+      "Medizinische Notfälle",
+      "Vermisste Personen",
+      "Nahrungs- & Wasserknappheit",
+      "Gefahren für die öffentliche Sicherheit",
+      "Unterkunfts- & Evakuierungsbedarf",
+      "Notfälle auf Gemeindeebene"
+    ]
+  },
+  "resourcesPreview": {
+    "kicker": "04. GEPRÜFTE RESSOURCENSUCHE",
+    "title": "Strikte Trennung zwischen offiziellem Notruf und ungeprüften Verzeichnissen.",
+    "body": "SAHAY erfindet niemals Telefonnummern, Hilfsorganisationen oder Krankenhauskapazitäten. Jeder geprüfte Eintrag verweist auf eine auditierte staatliche oder humanitäre Quelle; externe Karteneinträge sind ausdrücklich als ungeprüft gekennzeichnet.",
+    "cta": "Geprüfte Ressourcen suchen"
+  },
+  "trustSection": {
+    "kicker": "05. VERTRAUEN, DATENSCHUTZ & SICHERHEIT",
+    "title": "Vorläufige Entscheidungshilfe mit transparenter Unsicherheit.",
+    "points": [
+      {
+        "title": "Menschliche Prüfung zwingend",
+        "body": "KI-geschätzte Dringlichkeit und Konfidenzwerte zeigen Modellunsicherheit — niemals eine amtliche Einsatzbewertung."
+      },
+      {
+        "title": "Datenschutzgerechte Berichte",
+        "body": "Telefonnummern und E-Mail-Adressen werden beim Erstellen teilbarer Berichtslinks automatisch geschwärzt."
+      },
+      {
+        "title": "Serverseitige Sicherheit",
+        "body": "API-Zugangsdaten verlassen niemals den Server. Hochgeladene Dateien und Texte bleiben von Systemanweisungen isoliert."
+      }
+    ]
+  },
+  "about": {
+    "kicker": "ARCHITEKTUR, SICHERHEIT & TRANSPARENZ",
+    "title": "Gebaut für Verlässlichkeit unter Druck",
+    "subtitle": "SAHAY ist als vorläufige Entscheidungsunterstützung im Notfall konzipiert — niemals als Ersatz für offizielle Einsatzkräfte.",
+    "imageAlt": "Geordnete Notfallversorgung in einer kommunalen Schutzeinrichtung",
+    "imageFallbackTitle": "SAHAY Standards für zivile Koordination",
+    "sections": [
+      {
+        "title": "KI-Gateway & Erkenntnisgrenzen",
+        "body": "Alle Analysen laufen serverseitig über OpenRouter mit Google Gemini 3.8 Flash und strikter JSON-Schema-Validierung. Das System trennt gemeldete Fakten, Medienbeobachtungen, KI-Interpretationen und offene Fragen."
+      },
+      {
+        "title": "Null-Erfindungs-Richtlinie",
+        "body": "Notrufnummern und Behördenlinks im geprüften Bereich stammen ausschließlich aus auditierten staatlichen und humanitären Registern. Lokale Einträge über OpenStreetMap werden eindeutig als UNVERIFIED markiert."
+      },
+      {
+        "title": "Sicherheits- & Datenschutzmaßnahmen",
+        "body": "API-Schlüssel bleiben auf dem Server. Uploads werden per MIME-Whitelist, Endung, Größenlimit und Binärsignatur geprüft; geteilte Berichte schwärzen persönliche E-Mails und Rufnummern."
+      }
+    ]
+  }
+}

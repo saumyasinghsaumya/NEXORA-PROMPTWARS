@@ -1,0 +1,49 @@
+{
+  "kicker": "应急资源检索",
+  "title": "已验证应急服务与机构名录",
+  "subtitle": "按地区检索官方政府应急电话与灾害应对机构。外部社区地图条目已严格隔离并明确标注为未验证。",
+  "locationPlaceholder": "输入城市、省份或国家（例如：北京、新德里或伦敦）",
+  "categoryLabel": "服务类别",
+  "includeUnverifiedLabel": "包含未验证的 OpenStreetMap 本地设施查询",
+  "searchBtn": "搜索资源",
+  "searching": "正在查询已验证名录...",
+  "searchFailed": "未能完成应急资源搜索。",
+  "verifiedHeading": "已验证官方来源",
+  "unverifiedHeading": "未验证外部社区目录",
+  "noVerifiedTitle": "当前精确查询未匹配到特定地区的本地已验证记录",
+  "noVerifiedNotice": "在已审计的名录库中未找到与该精确地点匹配的本地政府调度记录。有可用数据时将显示国家级或全球官方名录；外部地图条目均未经过验证。",
+  "verifiedNotice": "已验证条目全部源自经审计的法定政府及主要人道主义官方门户。外部目录条目均明确标注为未验证。",
+  "noResults": "没有已验证资源符合当前筛选条件，请尝试更广泛的国家或地区名称。",
+  "verificationBadge": {
+    "VERIFIED_OFFICIAL": "已验证官方来源",
+    "UNVERIFIED": "未验证 — 请直接核实"
+  },
+  "statusNotes": {
+    "VERIFIED_OFFICIAL": "经审计的官方政府或主要人道主义应急门户。",
+    "UNVERIFIED": "未验证社区地图条目，请务必直接核实实时可用性与联系电话。"
+  },
+  "fields": {
+    "category": "类别",
+    "location": "覆盖区域 / 地点",
+    "emergencyNumber": "应急号码",
+    "phone": "联系电话",
+    "address": "地址",
+    "source": "信息来源",
+    "lastChecked": "最近核查",
+    "visitOfficial": "官方门户",
+    "unavailable": "未验证"
+  },
+  "categories": {
+    "all": "全部类别",
+    "government_emergency": "政府应急调度",
+    "ambulance": "急救与医疗转运",
+    "fire_rescue": "消防与抢险救援",
+    "police": "公安警务",
+    "hospital": "医疗机构",
+    "disaster_response": "灾害响应机构",
+    "verified_ngo": "已验证公益组织",
+    "shelter": "应急避难场所",
+    "food_distribution": "食品物资发放",
+    "local_support": "本地支援"
+  }
+}

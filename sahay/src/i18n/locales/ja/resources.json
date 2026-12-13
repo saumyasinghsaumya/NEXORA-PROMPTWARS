@@ -1,0 +1,49 @@
+{
+  "kicker": "支援機関検索",
+  "title": "検証済み緊急機関・ディレクトリ",
+  "subtitle": "地域別に政府の公式緊急通報番号や防災機関を検索できます。外部コミュニティ地図の検索結果は明確に分離され、未検証として表示されます。",
+  "locationPlaceholder": "市区町村、都道府県、または国名を入力（例：東京、デリー、ロンドン）",
+  "categoryLabel": "サービスカテゴリ",
+  "includeUnverifiedLabel": "未検証の OpenStreetMap 地域施設検索を含める",
+  "searchBtn": "機関を検索",
+  "searching": "検証済み登録情報を検索中...",
+  "searchFailed": "緊急支援機関の検索を完了できませんでした。",
+  "verifiedHeading": "検証済み公的情報源",
+  "unverifiedHeading": "未検証の外部コミュニティディレクトリ",
+  "noVerifiedTitle": "この検索条件に完全一致する地域別の検証済み公的記録はありませんでした",
+  "noVerifiedNotice": "監査済みレジストリ内にこの正確な場所に対応する地域別の公的出動記録は見つかりませんでした。利用可能な場合は国または国際レベルの公式案内を表示します。外部地図データは未検証です。",
+  "verifiedNotice": "検証済み項目は監査済みの政府・主要人道支援ポータルのみを情報源としています。外部ディレクトリ項目は明示的に未検証と表示されます。",
+  "noResults": "条件に一致する検証済み機関はありませんでした。より広い国名や地域名をお試しください。",
+  "verificationBadge": {
+    "VERIFIED_OFFICIAL": "検証済み公的情報源",
+    "UNVERIFIED": "未検証 — 直接ご確認ください"
+  },
+  "statusNotes": {
+    "VERIFIED_OFFICIAL": "監査済みの公式政府機関または主要人道緊急ポータルです。",
+    "UNVERIFIED": "未検証のコミュニティ地図データです。現在の対応状況や電話番号を直接確認してください。"
+  },
+  "fields": {
+    "category": "カテゴリ",
+    "location": "対象地域・場所",
+    "emergencyNumber": "緊急番号",
+    "phone": "電話番号",
+    "address": "住所",
+    "source": "情報源",
+    "lastChecked": "最終確認日",
+    "visitOfficial": "公式サイト",
+    "unavailable": "未検証"
+  },
+  "categories": {
+    "all": "すべてのカテゴリ",
+    "government_emergency": "政府緊急指令",
+    "ambulance": "救急医療・搬送",
+    "fire_rescue": "消防・救助",
+    "police": "警察",
+    "hospital": "病院",
+    "disaster_response": "災害対策機関",
+    "verified_ngo": "検証済み NGO",
+    "shelter": "避難所",
+    "food_distribution": "食料配給",
+    "local_support": "地域支援"
+  }
+}

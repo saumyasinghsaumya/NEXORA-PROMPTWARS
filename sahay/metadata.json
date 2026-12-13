@@ -1,0 +1,6 @@
+{
+  "name": "SAHAY",
+  "description": "Multimodal AI emergency intelligence platform transforming incident text, images, audio, and documents into structured situation analyses, prioritized action plans, verified resource discovery, and shareable reports.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_OPENROUTER_API"]
+}

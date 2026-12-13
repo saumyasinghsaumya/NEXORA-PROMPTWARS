@@ -1,0 +1,49 @@
+{
+  "kicker": "RESSOURCENSUCHE",
+  "title": "Geprüfte Notfalldienste & Verzeichnisse",
+  "subtitle": "Suchen Sie offizielle staatliche Notrufnummern und Katastrophenschutzstellen nach Standort. Externe Gemeinschaftskarten sind strikt getrennt und als ungeprüft markiert.",
+  "locationPlaceholder": "Stadt, Bundesland oder Land eingeben (z. B. Berlin, Deutschland oder London)",
+  "categoryLabel": "Dienstkategorie",
+  "includeUnverifiedLabel": "Ungeprüfte lokale OpenStreetMap-Einrichtungssuche einbeziehen",
+  "searchBtn": "Ressourcen suchen",
+  "searching": "Geprüfte Verzeichnisse werden durchsucht...",
+  "searchFailed": "Die Suche nach Notfallressourcen konnte nicht abgeschlossen werden.",
+  "verifiedHeading": "Geprüfte offizielle Quellen",
+  "unverifiedHeading": "Ungeprüftes externes Gemeinschaftsverzeichnis",
+  "noVerifiedTitle": "Kein regionsspezifischer geprüfter lokaler Eintrag passte genau zu dieser Suche",
+  "noVerifiedNotice": "In unserem auditierten Register wurde für diesen exakten Ort kein spezifischer lokaler behördlicher Eintrag gefunden. Nationale oder globale Verzeichnisse werden sofern verfügbar angezeigt; externe Karteneinträge sind grundsätzlich ungeprüft.",
+  "verifiedNotice": "Geprüfte Einträge stammen ausschließlich aus auditierten staatlichen und großen humanitären Portalen. Externe Verzeichniseinträge sind ausdrücklich als ungeprüft gekennzeichnet.",
+  "noResults": "Keine geprüften Ressourcen entsprachen Ihrem Filter. Versuchen Sie einen größeren Landes- oder Regionsnamen.",
+  "verificationBadge": {
+    "VERIFIED_OFFICIAL": "GEPRÜFTE OFFIZIELLE QUELLE",
+    "UNVERIFIED": "UNGEPRÜFT — DIREKT BESTÄTIGEN"
+  },
+  "statusNotes": {
+    "VERIFIED_OFFICIAL": "Auditiertes offizielles staatliches oder primäres humanitäres Notfallportal.",
+    "UNVERIFIED": "Ungeprüfter Eintrag einer Gemeinschaftskarte. Aktuelle Verfügbarkeit und Rufnummern direkt bestätigen."
+  },
+  "fields": {
+    "category": "Kategorie",
+    "location": "Abdeckung / Standort",
+    "emergencyNumber": "Notrufnummer",
+    "phone": "Telefon",
+    "address": "Adresse",
+    "source": "Quelle",
+    "lastChecked": "Zuletzt geprüft",
+    "visitOfficial": "Offizielles Portal",
+    "unavailable": "Nicht verifiziert"
+  },
+  "categories": {
+    "all": "Alle Kategorien",
+    "government_emergency": "Staatliche Leitstellen",
+    "ambulance": "Rettungsdienst & Notarzt",
+    "fire_rescue": "Feuerwehr & Rettung",
+    "police": "Polizei",
+    "hospital": "Krankenhäuser",
+    "disaster_response": "Katastrophenschutz",
+    "verified_ngo": "Geprüfte Hilfsorganisationen",
+    "shelter": "Notunterkünfte",
+    "food_distribution": "Lebensmittelhilfe",
+    "local_support": "Lokale Unterstützung"
+  }
+}

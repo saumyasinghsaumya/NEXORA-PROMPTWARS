@@ -1,0 +1,127 @@
+{
+  "kicker": "INTELIGENCIA MULTIMODAL DE EMERGENCIAS",
+  "headline": "Claridad estructurada cuando la información crítica llega fragmentada.",
+  "subheadline": "SAHAY transforma fotografías de campo, notas de voz, capturas de pantalla y mensajes multilingües en análisis de triaje verificados, planes de acción priorizados, recursos oficiales e informes compartibles.",
+  "primaryCta": "Iniciar Análisis",
+  "secondaryCta": "Probar Escenario de Inundación",
+  "heroCaption": "Fig. 1 — Centro de coordinación de incidentes que convierte reportes no estructurados en claridad operativa verificada.",
+  "heroFallbackTitle": "Coordinación de Emergencias SAHAY",
+  "metrics": {
+    "inputsLabel": "Entradas Compatibles",
+    "inputsValue": "Texto, Foto, Audio, PDF",
+    "languagesLabel": "Idiomas de Interfaz y Salida",
+    "languagesValue": "10 Idiomas + RTL",
+    "verificationLabel": "Política de Recursos",
+    "verificationValue": "Cero Contactos Inventados",
+    "preliminaryLabel": "Límite de Evaluación",
+    "preliminaryValue": "Revisión Humana Obligatoria"
+  },
+  "inputsSection": {
+    "kicker": "01. MODALIDADES DE ENTRADA",
+    "title": "Registre incidentes en cualquier formato que reciba primero.",
+    "description": "Las emergencias rara vez llegan en formularios ordenados. Combine notas escritas, fotografías del lugar, grabaciones de micrófono y capturas de chat en un solo envío.",
+    "items": [
+      {
+        "title": "Texto Multilingüe y Mezcla de Idiomas",
+        "body": "Detección automática en español, inglés, hindi, bengalí, árabe y más, preservando nombres locales y cifras exactas."
+      },
+      {
+        "title": "Fotografías y Capturas de Escena",
+        "body": "La compresión en el cliente optimiza imágenes de calles, carreteras o refugios para conexiones de bajo ancho de banda antes de su inspección."
+      },
+      {
+        "title": "Grabaciones de Voz y Audio en Vivo",
+        "body": "Grabe directamente en el navegador o suba notas de voz de campo. Las señales visuales y los detalles hablados se separan claramente."
+      },
+      {
+        "title": "Registros de Incidentes y Documentos PDF",
+        "body": "Adjunte boletines locales o informes de texto. Todo texto incrustado se trata estrictamente como datos no confiables frente a inyección de instrucciones."
+      }
+    ]
+  },
+  "workflowSection": {
+    "kicker": "02. CÓMO FUNCIONA SAHAY",
+    "title": "Cuatro etapas disciplinadas desde la evidencia bruta hasta la respuesta coordinada.",
+    "steps": [
+      {
+        "num": "01",
+        "title": "Ingesta y Validación",
+        "body": "Los archivos adjuntos pasan por verificación de MIME, extensión, tamaño y firma binaria en el servidor antes de procesarse."
+      },
+      {
+        "num": "02",
+        "title": "Separar Hechos de Inferencias",
+        "body": "Gemini 3.8 Flash mediante OpenRouter aísla hechos aportados, observaciones de medios, interpretaciones de IA y datos desconocidos."
+      },
+      {
+        "num": "03",
+        "title": "Priorizar Acciones Seguras",
+        "body": "Genera prioridades inmediatas, próximos pasos, coordinación y precauciones de seguridad adaptadas al nivel de urgencia."
+      },
+      {
+        "num": "04",
+        "title": "Vincular Agencias e Informar",
+        "body": "Enlaza líneas gubernamentales oficiales, marca directorios comunitarios sin verificar y genera un informe PDF imprimible."
+      }
+    ]
+  },
+  "categoriesSection": {
+    "kicker": "03. COBERTURA DE INCIDENTES",
+    "title": "Diseñado para emergencias cívicas y humanitarias de alto riesgo.",
+    "categories": [
+      "Accidentes Viales y Trauma de Tránsito",
+      "Inundaciones y Desastres Naturales",
+      "Emergencias Médicas",
+      "Personas Desaparecidas",
+      "Escasez de Alimentos y Agua",
+      "Amenazas a la Seguridad Pública",
+      "Necesidades de Refugio y Evacuación",
+      "Emergencias a Nivel Comunitario"
+    ]
+  },
+  "resourcesPreview": {
+    "kicker": "04. DESCUBRIMIENTO DE RECURSOS VERIFICADOS",
+    "title": "Separación estricta entre despacho oficial y directorios no verificados.",
+    "body": "SAHAY nunca inventa números telefónicos, nombres de ONG ni disponibilidad hospitalaria. Cada registro verificado enlaza a una fuente gubernamental o humanitaria auditada, mientras los mapas externos se etiquetan explícitamente como no verificados.",
+    "cta": "Buscar Recursos Verificados"
+  },
+  "trustSection": {
+    "kicker": "05. CONFIANZA, PRIVACIDAD Y SEGURIDAD",
+    "title": "Apoyo preliminar de decisiones con incertidumbre transparente.",
+    "points": [
+      {
+        "title": "Verificación Humana Obligatoria",
+        "body": "La urgencia estimada y el puntaje de confianza reflejan incertidumbre del modelo, nunca una evaluación oficial de despacho."
+      },
+      {
+        "title": "Informes Públicos con Privacidad",
+        "body": "Los números telefónicos y correos electrónicos se ocultan automáticamente al generar enlaces compartibles."
+      },
+      {
+        "title": "Seguridad en el Servidor",
+        "body": "Las credenciales de API nunca salen del servidor. Los archivos y textos subidos se aíslan de las instrucciones del sistema."
+      }
+    ]
+  },
+  "about": {
+    "kicker": "ARQUITECTURA, SEGURIDAD Y TRANSPARENCIA",
+    "title": "Diseñado para Responder bajo Presión",
+    "subtitle": "SAHAY está concebido como infraestructura preliminar de apoyo a decisiones de emergencia; nunca sustituye a los servicios oficiales de respuesta.",
+    "imageAlt": "Suministros de emergencia organizados dentro de un centro cívico de refugio",
+    "imageFallbackTitle": "Estándares de Coordinación Cívica SAHAY",
+    "sections": [
+      {
+        "title": "Pasarela de IA y Límites Epistémicos",
+        "body": "Todos los análisis se ejecutan en el servidor mediante OpenRouter con Google Gemini 3.8 Flash y validación estricta de esquema JSON. El sistema separa hechos del usuario, observaciones multimedia, interpretaciones de IA e incógnitas."
+      },
+      {
+        "title": "Política de Cero Fabricación",
+        "body": "Los números de emergencia y enlaces oficiales provienen exclusivamente de registros gubernamentales y humanitarios auditados. Si se muestran resultados locales de OpenStreetMap, se etiquetan claramente como UNVERIFIED."
+      },
+      {
+        "title": "Controles de Seguridad y Privacidad",
+        "body": "Las claves API permanecen en el servidor. Los archivos subidos se validan por lista blanca MIME, extensión, tamaño y firma binaria, y los informes compartidos censuran correos y teléfonos personales."
+      }
+    ]
+  }
+}
