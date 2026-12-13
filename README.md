@@ -1,0 +1,226 @@
+# SAHAY — AI-Powered Emergency Intelligence Platform
+
+**Turning unstructured real-world emergency information into meaningful insights and actionable solutions.**
+
+## 1. Chosen Vertical
+
+**Vertical: Open Innovation — Emergency Response and Humanitarian Assistance**
+
+SAHAY focuses on improving how people communicate, understand and respond to real-world emergencies.
+
+Emergencies such as floods, road accidents, medical situations, missing persons and food shortages generate large amounts of unstructured information. This information is often scattered across photographs, voice recordings, screenshots and text messages.
+
+People may struggle to understand the situation, identify potential risks and connect with the appropriate support organizations.
+
+SAHAY addresses this problem by transforming fragmented information into structured insights and actionable recommendations using Google's Gemini AI models through OpenRouter.
+
+## 2. Approach and Logic
+
+SAHAY follows a six-stage approach:
+
+**1. Information Collection**
+
+Collect incident information through multiple input formats:
+
+- Text descriptions.
+- Photographs.
+- Voice recordings.
+- Screenshots.
+- Supported documents.
+
+Users can combine multiple inputs to provide additional context.
+
+**2. AI-Powered Understanding**
+
+The collected information is processed using Google Gemini through the OpenRouter API.
+
+The AI identifies:
+
+- Main incident.
+- Emergency category.
+- Reported location.
+- Potentially affected people.
+- Possible hazards.
+- Missing information.
+- Important observations.
+
+The system distinguishes user-provided facts from AI-generated interpretations.
+
+**3. Urgency Assessment**
+
+The identified situation is classified into four levels:
+
+- CRITICAL
+- HIGH
+- MODERATE
+- LOW
+
+This classification helps prioritize situations according to their potential urgency. It is an AI-generated preliminary assessment, not an official emergency determination.
+
+**4. Action Planning**
+
+Based on the analysis, SAHAY generates structured recommendations divided into:
+
+- Immediate priorities.
+- Next steps.
+- Coordination requirements.
+- Follow-up actions.
+
+Recommendations prioritize safety, clarity and practical usefulness.
+
+**5. Resource Connection**
+
+The platform helps users identify relevant emergency services, government departments, hospitals, NGOs, shelters and other support organizations.
+
+Resource information is presented with appropriate verification status. AI-generated suggestions are not treated as verified contacts.
+
+**6. Smart Reporting**
+
+The analysis is converted into an organized incident report containing the incident summary, urgency, risks, observations, action plan and resource recommendations.
+
+Reports can be accessed and exported through the application's reporting functionality.
+
+## 3. How the Solution Works
+
+SAHAY connects unstructured information with structured decision support through the following workflow:
+
+```text
+       USER
+         |
+         v
+  MULTIMODAL INPUT
+  Text | Image | Audio
+  Screenshots | Documents
+         |
+         v
+   INPUT VALIDATION
+         |
+         v
+  OPENROUTER API
+         |
+         v
+   GOOGLE GEMINI
+         |
+         v
+   AI ANALYSIS
+         |
+         v
+  INCIDENT CLASSIFICATION
+         |
+         v
+   URGENCY ASSESSMENT
+         |
+         v
+    ACTION PLANNER
+         |
+         v
+   RESOURCE DISCOVERY
+         |
+         v
+   STRUCTURED REPORT
+         |
+         v
+  ACTIONABLE INFORMATION
+```
+
+### Example Scenario: Flood Emergency
+
+Consider a user uploading a photograph of a flooded street with the following description:
+
+"Children are stuck near the school, roads are blocked and water levels are rising."
+
+SAHAY processes the submitted information and:
+
+1. Identifies a potential flood emergency.
+2. Analyzes the uploaded photograph.
+3. Extracts relevant information from the description.
+4. Identifies potential risks to people in the affected area.
+5. Separates reported information from visual observations.
+6. Estimates the urgency level.
+7. Generates prioritized safety recommendations.
+8. Identifies relevant emergency services and support requirements.
+9. Helps discover appropriate resources based on available location information.
+10. Generates a structured incident report.
+
+The system does not invent the school name, exact location, number of children or emergency contact information.
+
+## 4. Multilingual Support
+
+SAHAY is designed to support people from different linguistic backgrounds.
+
+The application supports a multilingual architecture targeting:
+
+- English
+- Hindi
+- Bengali
+- Spanish
+- French
+- German
+- Portuguese
+- Arabic
+- Simplified Chinese
+- Japanese
+
+The selected language applies across the website, including navigation, forms, analysis, recommendations, notifications and reports.
+
+Users can submit information in one language and receive analysis in their selected output language.
+
+## 5. Technology Stack
+
+| Component | Technology |
+|---|---|
+| Frontend | React, TypeScript, Vite |
+| Styling | Tailwind CSS |
+| Backend | Node.js, Express |
+| AI Gateway | OpenRouter API |
+| AI Model | Google Gemini |
+| Validation | Zod |
+| Internationalization | i18next |
+| Testing | Vitest, React Testing Library, Supertest |
+
+## 6. Assumptions Made
+
+The solution is designed around the following assumptions:
+
+1. **User-provided information:** The system assumes that users provide information to the best of their knowledge. Submitted information may be incomplete, inaccurate or outdated.
+
+2. **AI limitations:** Gemini-generated analysis, urgency classifications and recommendations are preliminary and may contain errors. They must not be treated as confirmed professional assessments.
+
+3. **Location availability:** Accurate resource discovery depends on the availability of sufficient location information. If the location is missing, the application should request clarification rather than invent one.
+
+4. **Resource verification:** Resource names, addresses, phone numbers and service availability must be checked against reliable sources. AI-generated information alone is insufficient for verification.
+
+5. **Internet connectivity:** AI analysis and live resource discovery generally require an internet connection. Offline capabilities depend on the implemented application functionality.
+
+6. **Emergency intervention:** SAHAY assists with information organization and resource discovery. It does not independently contact emergency services, dispatch ambulances or guarantee assistance.
+
+7. **User privacy:** Incident information and uploaded media may contain sensitive personal information and should be handled using appropriate privacy and security controls.
+
+8. **Language accuracy:** Automated language detection and translation may not perfectly preserve regional terminology, local expressions or emergency-related context. Important information should remain available for human verification.
+
+## 7. Security and Reliability
+
+SAHAY follows a security-conscious development approach:
+
+- Server-side API key management.
+- Input and file validation.
+- Controlled file uploads.
+- Secure report access.
+- Rate limiting.
+- Safe handling of user-generated content.
+- Separation of reported facts and AI interpretations.
+- Explicit identification of unverified resources.
+
+The platform is designed to avoid fabricated emergency contacts and unsupported claims.
+
+## 8. Expected Impact
+
+SAHAY aims to reduce the gap between fragmented emergency information and meaningful action.
+
+By combining multimodal AI analysis, urgency assessment, actionable recommendations, resource discovery and structured reporting, the platform can help people communicate emergencies more clearly and identify appropriate support.
+
+Its broader objective is to make critical information more understandable, organized and accessible across different languages.
+
+---
+
+**SAHAY — Because timely information can help turn confusion into action.**
