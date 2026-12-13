@@ -80,6 +80,10 @@ The analysis is converted into an organized incident report containing the incid
 
 Reports can be accessed and exported through the application's reporting functionality.
 
+**7. Offline Drafts and Synchronization**
+
+When a user cannot connect, the application can save an unfinished emergency report and supported attachments in browser IndexedDB. Drafts remain on that device until synchronization succeeds. When the connection returns, the application submits the saved report through the normal analysis and reporting workflow; a client submission ID helps prevent duplicate report creation. A draft is removed only after the server confirms the report was saved.
+
 ## 3. How the Solution Works
 
 LIFEBRIDGE AI connects unstructured information with structured decision support through the following workflow:
@@ -122,6 +126,8 @@ LIFEBRIDGE AI connects unstructured information with structured decision support
          v
   ACTIONABLE INFORMATION
 ```
+
+Offline draft saving is a separate local-first path: users can prepare a report without a network connection, but AI analysis, resource discovery and synchronization require connectivity. Draft contents are not uploaded until synchronization begins.
 
 ### Example Scenario: Flood Emergency
 
@@ -177,6 +183,7 @@ Users can submit information in one language and receive analysis in their selec
 | Audio Transcription | OpenAI Whisper via OpenRouter |
 | Validation | Zod |
 | Internationalization | i18next |
+| Offline Draft Storage | Browser IndexedDB |
 | Testing | Vitest, React Testing Library, Supertest |
 
 ## 6. Configuration
@@ -195,13 +202,17 @@ The solution is designed around the following assumptions:
 
 4. **Resource verification:** Resource names, addresses, phone numbers and service availability must be checked against reliable sources. AI-generated information alone is insufficient for verification.
 
-5. **Internet connectivity:** AI analysis and live resource discovery generally require an internet connection. Offline capabilities depend on the implemented application functionality.
+5. **Internet connectivity:** AI analysis, live resource discovery and report synchronization require an internet connection. Users can prepare drafts offline, but those drafts cannot be analyzed or submitted until connectivity returns.
 
 6. **Emergency intervention:** LIFEBRIDGE AI assists with information organization and resource discovery. It does not independently contact emergency services, dispatch ambulances or guarantee assistance.
 
 7. **User privacy:** Incident information and uploaded media may contain sensitive personal information and should be handled using appropriate privacy and security controls.
 
 8. **Language accuracy:** Automated language detection and translation may not perfectly preserve regional terminology, local expressions or emergency-related context. Important information should remain available for human verification.
+
+9. **Local draft persistence:** Offline drafts and supported attachments are stored in the current browser's IndexedDB. They are device-specific, are not backed up to a server before synchronization, and may be lost if the user clears browser storage or the device becomes unavailable.
+
+10. **Report persistence:** Saved reports use the application's existing server-side JSON-file persistence. The project does not require a separate database service.
 
 ## 8. Security and Reliability
 
