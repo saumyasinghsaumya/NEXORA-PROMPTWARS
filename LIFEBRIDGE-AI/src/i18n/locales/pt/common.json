@@ -1,0 +1,65 @@
+{
+  "brand": {
+    "name": "LIFEBRIDGE AI",
+    "tagline": "Plataforma de Inteligência e Coordenação em Emergências"
+  },
+  "common": {
+    "loading": "Carregando...",
+    "notAvailable": "Não disponível"
+  },
+  "nav": {
+    "primaryAriaLabel": "Navegação principal",
+    "mobileAriaLabel": "Navegação móvel",
+    "overview": "Visão Geral",
+    "analyze": "Analisar",
+    "resources": "Recursos",
+    "reports": "Relatórios",
+    "about": "Confiança e Segurança",
+    "startAnalysis": "Iniciar Análise",
+    "languageLabel": "Idioma da interface",
+    "skipToContent": "Pular para o conteúdo principal",
+    "menuToggle": "Alternar menu de navegação"
+  },
+  "offline": {
+    "banner": "Você parece estar offline. A análise de IA ao vivo e a busca em diretórios exigem conexão ativa; páginas carregadas anteriormente continuam legíveis."
+  },
+  "urgency": {
+    "CRITICAL": {
+      "label": "CRÍTICO",
+      "description": "Possível ameaça imediata que exige assistência profissional de emergência urgente."
+    },
+    "HIGH": {
+      "label": "ALTO",
+      "description": "Situação grave que exige intervenção rápida."
+    },
+    "MODERATE": {
+      "label": "MODERADO",
+      "description": "Situação importante que exige atenção oportuna."
+    },
+    "LOW": {
+      "label": "BAIXO",
+      "description": "Situação que necessita de assistência sem ameaça imediata estabelecida."
+    }
+  },
+  "categories": {
+    "road_accident": "Acidente Rodoviário",
+    "flood_natural_disaster": "Enchente / Desastre Natural",
+    "medical_emergency": "Emergência Médica",
+    "missing_person": "Pessoa Desaparecida",
+    "food_water_shortage": "Escassez de Alimentos e Água",
+    "public_safety_threat": "Ameaça à Segurança Pública",
+    "shelter_evacuation": "Abrigo e Evacuação",
+    "community_emergency": "Emergência Comunitária",
+    "other": "Outra Emergência"
+  },
+  "footer": {
+    "ariaLabel": "Navegação do rodapé",
+    "notice": "LIFEBRIDGE AI fornece estruturação situacional preliminar assistida por IA. Sempre verifique informações críticas e ligue para os serviços oficiais locais em caso de perigo imediato.",
+    "links": {
+      "analyze": "Analisar",
+      "resources": "Recursos",
+      "reports": "Relatórios",
+      "about": "Confiança e Segurança"
+    }
+  }
+}

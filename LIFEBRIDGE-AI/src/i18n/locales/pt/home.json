@@ -1,0 +1,127 @@
+{
+  "kicker": "INTELIGÊNCIA MULTIMODAL DE EMERGÊNCIA",
+  "headline": "Clareza estruturada quando informações críticas chegam fragmentadas.",
+  "subheadline": "LIFEBRIDGE AI transforma fotos de campo, áudios, capturas de tela e mensagens multilíngues em análises de triagem verificadas, planos de ação priorizados, recursos oficiais e relatórios compartilháveis.",
+  "primaryCta": "Iniciar Análise",
+  "secondaryCta": "Testar Cenário de Enchente",
+  "heroCaption": "Fig. 1 — Central de coordenação de incidentes convertendo relatos desestruturados em clareza operacional verificada.",
+  "heroFallbackTitle": "Coordenação de Emergências LIFEBRIDGE AI",
+  "metrics": {
+    "inputsLabel": "Entradas Suportadas",
+    "inputsValue": "Texto, Foto, Áudio, PDF",
+    "languagesLabel": "Idiomas de Interface e Saída",
+    "languagesValue": "10 Idiomas + RTL",
+    "verificationLabel": "Política de Recursos",
+    "verificationValue": "Zero Contatos Inventados",
+    "preliminaryLabel": "Limite da Avaliação",
+    "preliminaryValue": "Revisão Humana Obrigatória"
+  },
+  "inputsSection": {
+    "kicker": "01. MODALIDADES DE ENTRADA",
+    "title": "Registre incidentes no formato que chegar primeiro até você.",
+    "description": "Emergências raramente chegam em formulários organizados. Combine notas escritas, fotos da via, gravações de microfone e capturas de conversa em um único envio.",
+    "items": [
+      {
+        "title": "Texto Multilíngue e Idiomas Mistos",
+        "body": "Detecção automática em português, inglês, hindi, bengali, árabe, espanhol e outros idiomas sem perder nomes locais ou números."
+      },
+      {
+        "title": "Fotografias de Cena e Capturas",
+        "body": "A compressão no navegador otimiza fotos de ruas, estradas ou abrigos para conexões lentas antes da inspeção multimodal."
+      },
+      {
+        "title": "Gravações de Voz e Áudio ao Vivo",
+        "body": "Grave diretamente no navegador ou envie áudios de campo. Pistas visuais e detalhes falados são claramente separados no relatório."
+      },
+      {
+        "title": "Registros de Incidentes e Documentos PDF",
+        "body": "Anexe boletins locais ou relatórios de texto. Todo texto embutido é tratado estritamente como dado não confiável contra injeção de comandos."
+      }
+    ]
+  },
+  "workflowSection": {
+    "kicker": "02. COMO O LIFEBRIDGE AI FUNCIONA",
+    "title": "Quatro etapas disciplinadas da evidência bruta à resposta coordenada.",
+    "steps": [
+      {
+        "num": "01",
+        "title": "Coletar e Validar",
+        "body": "Os anexos passam por verificação de MIME, extensão, tamanho e assinatura binária no servidor antes do processamento."
+      },
+      {
+        "num": "02",
+        "title": "Separar Fatos de Inferências",
+        "body": "OpenAI GPT-4o mini via OpenRouter isola fatos relatados, observações de mídia, interpretações da IA e lacunas desconhecidas."
+      },
+      {
+        "num": "03",
+        "title": "Priorizar Ações Seguras",
+        "body": "Gera prioridades imediatas, próximos passos, necessidades de coordenação e precauções de segurança adequadas à urgência."
+      },
+      {
+        "num": "04",
+        "title": "Conectar Órgãos e Relatar",
+        "body": "Vincula linhas governamentais oficiais, sinaliza diretórios comunitários não verificados e produz um relatório PDF imprimível."
+      }
+    ]
+  },
+  "categoriesSection": {
+    "kicker": "03. COBERTURA DE INCIDENTES",
+    "title": "Projetado para emergências cívicas e humanitárias críticas.",
+    "categories": [
+      "Acidentes Rodoviários e Traumas no Trânsito",
+      "Enchentes e Desastres Naturais",
+      "Emergências Médicas",
+      "Pessoas Desaparecidas",
+      "Escassez de Alimentos e Água",
+      "Ameaças à Segurança Pública",
+      "Necessidades de Abrigo e Evacuação",
+      "Emergências Comunitárias"
+    ]
+  },
+  "resourcesPreview": {
+    "kicker": "04. DESCOBERTA DE RECURSOS VERIFICADOS",
+    "title": "Separação rigorosa entre despacho oficial e diretórios não verificados.",
+    "body": "LIFEBRIDGE AI nunca inventa números de telefone, nomes de ONGs ou vagas hospitalares. Cada registro verificado aponta para uma fonte governamental ou humanitária auditada, enquanto mapas externos são rotulados como não verificados.",
+    "cta": "Buscar Recursos Verificados"
+  },
+  "trustSection": {
+    "kicker": "05. CONFIANÇA, PRIVACIDADE E SEGURANÇA",
+    "title": "Apoio preliminar à decisão com incerteza transparente.",
+    "points": [
+      {
+        "title": "Verificação Humana Obrigatória",
+        "body": "Urgência estimada pela IA e índice de confiança indicam incerteza do modelo — nunca uma avaliação oficial de despacho."
+      },
+      {
+        "title": "Relatórios Públicos com Privacidade",
+        "body": "Números de telefone e endereços de e-mail são ocultados automaticamente ao gerar links compartilháveis."
+      },
+      {
+        "title": "Segurança no Servidor",
+        "body": "Credenciais de API nunca saem do servidor. Arquivos e textos enviados permanecem isolados das instruções do sistema."
+      }
+    ]
+  },
+  "about": {
+    "kicker": "ARQUITETURA, SEGURANÇA E TRANSPARÊNCIA",
+    "title": "Construído para Responsabilidade sob Pressão",
+    "subtitle": "LIFEBRIDGE AI foi projetado como infraestrutura preliminar de apoio a decisões de emergência — nunca como substituto para equipes oficiais de resposta.",
+    "imageAlt": "Suprimentos de emergência organizados dentro de um abrigo cívico",
+    "imageFallbackTitle": "Padrões de Coordenação Cívica LIFEBRIDGE AI",
+    "sections": [
+      {
+        "title": "Gateway de IA e Limites Epistêmicos",
+        "body": "Todas as análises executam no servidor via OpenRouter usando OpenAI GPT-4o mini com validação rigorosa de esquema JSON. O sistema separa fatos relatados, observações de mídia, interpretações da IA e incógnitas."
+      },
+      {
+        "title": "Política de Zero Fabricação",
+        "body": "Números de emergência e links oficiais vêm exclusivamente de registros governamentais e humanitários auditados. Resultados locais do OpenStreetMap são explicitamente marcados como UNVERIFIED."
+      },
+      {
+        "title": "Salvaguardas de Segurança e Privacidade",
+        "body": "Chaves de API permanecem no servidor. Arquivos enviados passam por checagem de MIME, extensão, limite de tamanho e assinatura binária, e relatórios compartilhados ocultam e-mails e telefones pessoais."
+      }
+    ]
+  }
+}

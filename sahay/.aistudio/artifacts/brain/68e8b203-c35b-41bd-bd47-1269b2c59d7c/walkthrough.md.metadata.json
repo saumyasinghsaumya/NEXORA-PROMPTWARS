@@ -1,5 +1,0 @@
-{
-  "summary":  "Security audit summary and proof-of-concept verification trace for SAHAY covering URL safety validation, prompt-boundary sanitization, strict UTF-8 validation, and server-side security controls.",
-  "updatedAt":  "2026-12-13T04:04:29.075344846Z",
-  "userFacing":  true
-}
